@@ -1,0 +1,7 @@
+# Local environment and generated files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+outputs/
+readiness_report_completed.txt

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 Sessions · ZUEL Computational Macroeconomics Lab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-lang="both">
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">ZUEL Computational Macro Lab · 计算宏观经济学实验</a>
+    <nav class="nav-links"><a href="index.html" class="">Home · 首页</a><a href="setup.html" class="">Setup · 环境配置</a><a href="sessions.html" class="active">12 Sessions · 全部课程</a><a href="assessment.html" class="">Assessment · 考核说明</a><a href="resources.html" class="">Glossary & Data · 术语与数据</a></nav>
+    <div class="lang-switch" aria-label="Language toggle">
+      <button type="button" data-set-lang="both" class="active">EN + 中文</button>
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <h1>All 12 Sessions · 全部 12 课材料与幻灯片</h1>
+  <p class="en">Each session includes an English-primary 16:9 lecture slide deck, a full side-by-side bilingual PDF handout, and the runnable student notebook.</p><p class="zh">每节课均配有英文主版精简中文 16:9 演示幻灯片、完整双语对照 PDF 讲义及可运行的学生 Jupyter 笔记本。</p>
+</section>
+<div class="grid">
+
+<article class="card">
+  <span class="badge">Session 01 · 第 1 课 · 90 min</span>
+  <h3>Macro Growth &amp; First Commit<br><small class="zh">宏观增长比较与首次 Git 提交</small></h3>
+  <p class="en">Compute 10-year 2% vs. 3% paths, compare index points vs. percentage points, make your first local commit.</p><p class="zh">计算 10 年期 2% 与 3% 增长路径，区分指数点与百分点，完成首次本地提交。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_01_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_01/Session_01.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_01/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 02 · 第 2 课 · 90 min</span>
+  <h3>Compounding Loops &amp; Indexing<br><small class="zh">复利循环与数组索引</small></h3>
+  <p class="en">Implement iterative growth_path, align T transitions with T+1 stocks (0..T), and audit an AI loop trace.</p><p class="zh">编写 growth_path 循环，对齐 T 期转移与 T+1 个存量点，核查 AI 循环追踪。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_02_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_02/Session_02.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_02/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 03 · 第 3 课 · 90 min</span>
+  <h3>One-Period Solow Step &amp; Repair<br><small class="zh">索洛单期更新与代码修复</small></h3>
+  <p class="en">Separate stocks from flows, implement production and capital_next, and repair candidate.py via hand check.</p><p class="zh">区分存量与流量，编写产出与下期资本函数，结合手算修复 candidate.py。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_03_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_03/Session_03.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_03/student.ipynb">Notebook (.ipynb)</a>
+    <a class="pill" href="course/sessions/session_03/candidate.py">candidate.py</a>
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 04 · 第 4 课 · 90 min</span>
+  <h3>WDI Real GDP Growth Analysis<br><small class="zh">WDI 实际人均 GDP 增长分析</small></h3>
+  <p class="en">Compute within-country annual percentage growth for 2010–2023 in pandas, and mask country boundaries and missing years.</p><p class="zh">使用 pandas 计算 2010–2023 年分国别年度增长率，并屏蔽国界与缺年跳变。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_04_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_04/Session_04.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_04/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 05 · 第 5 课 · 90 min</span>
+  <h3>Full Deterministic Solow Simulator<br><small class="zh">完整确定性索洛模拟器</small></h3>
+  <p class="en">Build simulate_solow with input domain validation, verify stock/flow lengths and accounting identities.</p><p class="zh">完善带输入域校验的 simulate_solow 模拟器，核验存流量长度与国民收入核算恒等式。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_05_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_05/Session_05.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_05/student.ipynb">Notebook (.ipynb)</a>
+    <a class="pill" href="course/sessions/session_05/solow.py">solow.py</a>
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 06 · 第 6 课 · 90 min</span>
+  <h3>Steady State &amp; Convergence<br><small class="zh">稳态求解与收敛动态</small></h3>
+  <p class="en">Derive the analytical fixed point k*, verify residuals, compare paths from below/at/above steady state, save baseline.</p><p class="zh">推导解析稳态 k* 与残差检验，比较三条收敛路径并保存项目基准图。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_06_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_06/Session_06.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_06/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 07 · 第 7 课 · 90 min</span>
+  <h3>Saving Reform Trade-Offs<br><small class="zh">储蓄率提高的跨期权衡</small></h3>
+  <p class="en">Hold initial capital k_0 fixed to contrast year-0 consumption sacrifice with steady-state gains; practice git restore.</p><p class="zh">固定期初资本 k_0 对比冲击当期消费下降与长期稳态收益，演练 git restore。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_07_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_07/Session_07.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_07/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 08 · 第 8 课 · 90 min</span>
+  <h3>Diagnosing Stock/Flow Timing Bugs<br><small class="zh">诊断存流量切片时点错误</small></h3>
+  <p class="en">Catch off-by-one slicing (capital[1:] vs capital[:-1]) hidden behind plausible-looking upward curves.</p><p class="zh">识别看似合理曲线背后隐藏的切片错位问题（capital[1:] 与 capital[:-1]）。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_08_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_08/Session_08.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_08/student.ipynb">Notebook (.ipynb)</a>
+    <a class="pill" href="course/sessions/session_08/timing_candidate.py">timing_candidate.py</a>
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 09 · 第 9 课 · 90 min</span>
+  <h3>AR(1) Innovations &amp; Persistence<br><small class="zh">AR(1) 创新项与持续性冲击</small></h3>
+  <p class="en">Trace persistence rho vs. shock scale sigma in technology.py, note stationary variance, and repair an AI trace.</p><p class="zh">追踪持续性 rho 与冲击尺度 sigma 在 technology.py 中的传导，区分当期与衰减。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_09_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_09/Session_09.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_09/student.ipynb">Notebook (.ipynb)</a>
+    <a class="pill" href="course/sessions/session_09/technology.py">technology.py</a>
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 10 · 第 10 课 · 90 min</span>
+  <h3>Stochastic Solow Application<br><small class="zh">随机索洛冲击传导分析</small></h3>
+  <p class="en">Feed period-indexed A_t = exp(z_t) (0..T-1) into simulate_solow and trace eps_1 -&gt; z_1 -&gt; A_1 -&gt; y_1 -&gt; i_1 -&gt; k_2.</p><p class="zh">将按期次编排的 A_t = exp(z_t) 输入索洛模拟器，追踪完整冲击传导链条。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_10_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_10/Session_10.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_10/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 11 · 第 11 课 · 90 min</span>
+  <h3>Reproducibility &amp; Model Audit Lab<br><small class="zh">可复现性与模型核查实验</small></h3>
+  <p class="en">Work in projects/peer_copy/: commit pristine files before Restart &amp; Run All, diagnose impact vs. steady-state confusion.</p><p class="zh">在 projects/peer_copy/ 中演练：运行前先提交原始文件，诊断当期与稳态期限混淆。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_11_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_11/Session_11.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_11/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+<article class="card">
+  <span class="badge">Session 12 · 第 12 课 · 90 min</span>
+  <h3>Capstone Policy &amp; Robustness Lab<br><small class="zh">综合实验：政策稳健性与黄金律</small></h3>
+  <p class="en">Combine depreciation (0.10-&gt;0.15), Golden Rule (s=alpha=1/3 &amp; over-saving), a year-1 TFP dip (A_1=0.92), and RBC limits.</p><p class="zh">综合折旧率冲击、黄金律与过度储蓄、第 1 年生产率下降冲击及 RBC 优化模型对比。</p>
+  <div class="links-bar">
+    <a class="pill pill-amber" href="slides/Session_12_Slides.pdf">Slides PDF · 幻灯片</a>
+    <a class="pill" href="course/sessions/session_12/Session_12.pdf">Handout PDF · 讲义</a>
+    <a class="pill" href="course/sessions/session_12/student.ipynb">Notebook (.ipynb)</a>
+    
+  </div>
+</article>
+</div>
+
+</main>
+<footer>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

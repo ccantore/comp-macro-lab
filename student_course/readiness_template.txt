@@ -1,0 +1,12 @@
+Computational Macroeconomics: ZUEL setup check
+
+This file is the blank template. Copy it to readiness_report_completed.txt, fill that copy in, and send the completed copy privately through the course channel. Git ignores readiness_report_completed.txt. Do not commit the completed copy.
+
+Operating system (version if known):
+Setup notebook (graph and 121.8994 / failed / not tried):
+Local Git (version shown by git --version / failed / not tried):
+GitHub website access (opens / blocked / not tried; no sign-in or push needed):
+
+If a step failed, give the step and exact error. Do not include passwords,
+verification codes, account details or other private information.
+GitHub access is separate from local Git and is not required for the labs.

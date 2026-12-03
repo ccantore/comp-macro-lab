@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · ZUEL Computational Macroeconomics Lab</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-lang="both">
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="index.html">ZUEL Computational Macro Lab · 计算宏观经济学实验</a>
+    <nav class="nav-links"><a href="index.html" class="active">Home · 首页</a><a href="setup.html" class="">Setup · 环境配置</a><a href="sessions.html" class="">12 Sessions · 全部课程</a><a href="assessment.html" class="">Assessment · 考核说明</a><a href="resources.html" class="">Glossary & Data · 术语与数据</a></nav>
+    <div class="lang-switch" aria-label="Language toggle">
+      <button type="button" data-set-lang="both" class="active">EN + 中文</button>
+      <button type="button" data-set-lang="en">EN</button>
+      <button type="button" data-set-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="hero">
+  <span class="badge">ZUEL Master's Lab · Release v2</span>
+  <h1>Computational Macroeconomics Laboratory · 计算宏观经济学实验</h1>
+  <p class="en">Twelve 90-minute hands-on workshops using macroeconomics to motivate Python, VS Code, local Git, and disciplined AI verification.</p><p class="zh">十二节 90 分钟研究生计算宏观实验课：以宏观经济问题为牵引，系统学习 Python、VS Code、本地 Git 与审慎的 AI 代码核查。</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download Student Course ZIP · 下载学生完整压缩包</a>
+    <a class="btn btn-accent" href="sessions.html">Browse 12 Sessions & Slides · 查看 12 课讲义与幻灯片</a>
+    <a class="btn btn-ghost" href="course/Start_Here.pdf">Start Here PDF · 新手入门讲义</a>
+    <a class="btn btn-ghost" href="course/Course_Overview.pdf">Course Overview PDF · 课程总览</a>
+  </div>
+</section>
+
+<div class="grid">
+  <article class="card">
+    <span class="badge">Module 1 · Sessions 1–4</span>
+    <h3>Foundations & Data · 基础工具与数据</h3>
+    <p class="en">Compounding paths vs. index points, array indexing, one-period Solow steps, repairing AI code (<code>candidate.py</code>), and World Bank GDP per capita growth.</p><p class="zh">复利增长路径与指数点辨析、数组索引、索洛单期转移、修复 AI 建议代码（<code>candidate.py</code>）以及世界银行实际人均 GDP 数据处理。</p>
+  </article>
+  <article class="card">
+    <span class="badge">Module 2 · Sessions 5–8</span>
+    <h3>Deterministic Solow & Timing · 确定性索洛与时点</h3>
+    <p class="en">Full simulator with domain checks (<code>solow.py</code>), analytical steady state, saving-rate intertemporal trade-offs, <code>git restore</code>, and catching slice bugs.</p><p class="zh">带参数范围校验的完整模拟器（<code>solow.py</code>）、解析稳态公式、提高储蓄率的当期与长期权衡、<code>git restore</code> 与切片错位排查。</p>
+  </article>
+  <article class="card">
+    <span class="badge">Module 3 · Sessions 9–12</span>
+    <h3>Shocks, Audit & Capstone · 冲击、复现与综合</h3>
+    <p class="en">AR(1) persistence vs. impact, feeding <code>A_t = exp(z_t)</code> into Solow, in-folder reproducibility audit (Session 11), and Golden Rule + TFP capstone (Session 12).</p><p class="zh">AR(1) 持续性与冲击当期、将 <code>A_t = exp(z_t)</code> 输入索洛模型、同目录可复现核查实验（第 11 课）与黄金律/TFP 综合实验（第 12 课）。</p>
+  </article>
+</div>
+
+<section class="card" style="margin-top: 1rem;">
+  <h3>Two-Track Assessment Summary · 双轨制考核说明</h3>
+  <div class="grid">
+    <div>
+      <span class="badge">Track 1 · Default / 默认轨道</span>
+      <p class="en"><strong>Attending students (≥ 9 of 12 sessions):</strong> assessed continuously via in-class exercises, checks, and written interpretations. Follow-ups (Sessions 1–9) are optional.</p><p class="zh"><strong>出勤学生（课堂完成 ≥ 9/12 课次）：</strong> 通过课堂分步练习、程序核验与经济解释持续评分；第 1–9 课课后拓展均为选做练习。</p>
+    </div>
+    <div>
+      <span class="badge badge-amber">Track 2 · Non-Attending / 未达出勤学生</span>
+      <p class="en"><strong>Non-attending students (&lt; 9 sessions):</strong> submit an individual deterministic Solow comparison project (<code>0.20 &lt; s &lt; 1</code>, excluding 0.25/0.30) plus a 15–20 minute oral exam.</p><p class="zh"><strong>缺勤学生（&lt; 9/12 课次）：</strong> 须提交个人确定性索洛比较项目（<code>0.20 &lt; s &lt; 1</code>，不含 0.25 与 0.30），并参加 15–20 分钟结构化口试。</p>
+    </div>
+  </div>
+  <div class="links-bar">
+    <a class="pill" href="assessment.html">Full Assessment Policy · 查看完整考核政策</a>
+    <a class="pill" href="course/Assessment_Policy.pdf">Assessment_Policy.pdf</a>
+  </div>
+</section>
+
+</main>
+<footer>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
