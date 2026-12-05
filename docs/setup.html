@@ -21,15 +21,15 @@
 <main>
 
 <section class="hero">
-  <span class="badge">Release v3 · 2026-12-05</span>
+  <span class="badge">Release v3.1 · 2026-12-05</span>
   <h1>Environment Setup · 环境配置</h1>
   <p class="en">Follow <code>Student_Setup_Handout.pdf</code>. This page uses that same sequence. The course uses <strong>VS Code only</strong>.</p><p class="zh">请按 <code>Student_Setup_Handout.pdf</code> 操作。本页步骤与讲义相同。本课程只使用 <strong>VS Code</strong>。</p>
   
 <div class="notice">
-  <p class="en"><strong>Pre-course stage (Release v3 · 2026-12-05):</strong> Download the small <strong>Pre-Course Setup Kit</strong> (<code>ZUEL_PreCourse_Setup_Kit.zip</code>, 298 KB) now to verify Python 3.14.10, VS Code, <code>.venv</code>, packages, and Git. It does not yet contain <code>sessions/</code>, <code>slides/</code>, or <code>projects/</code>. When the full course ZIP is posted before Session 1, extract it to a <strong>fresh</strong> <code>student_course</code> folder (do not merge into <code>zuel_setup_kit</code>), run <strong>Python: Create Environment</strong> once there from cached packages, and delete <code>zuel_setup_kit</code>.</p><p class="zh"><strong>课前配置阶段（Release v3 · 2026-12-05）：</strong> 请先下载精简的<strong>课前环境配置包</strong>（<code>ZUEL_PreCourse_Setup_Kit.zip</code>，298 KB），用于验证 Python 3.14.10、VS Code、<code>.venv</code>、软件包与 Git。此配置包暂不包含 <code>sessions/</code>、<code>slides/</code> 或 <code>projects/</code>。待第 1 课前发布完整课程压缩包后，请将其解压到一个<strong>全新的</strong> <code>student_course</code> 文件夹（不要与 <code>zuel_setup_kit</code> 合并），在其中复用本地缓存再运行一次 <strong>Python: Create Environment</strong>，然后删除 <code>zuel_setup_kit</code>。</p>
+  <p class="en"><strong>Already passed the Pre-Course Setup Kit?</strong> Extract the full ZIP below to a <strong>fresh</strong> <code>student_course</code> folder (do not merge into <code>zuel_setup_kit</code>). Open <code>student_course</code> in VS Code, run <strong>Python: Create Environment</strong> once with <code>requirements.txt</code> (pip reuses cached packages so this finishes quickly), verify <code>00_setup_check.ipynb</code> passes there, and delete <code>zuel_setup_kit</code>.</p><p class="zh"><strong>已经完成课前环境配置包？</strong> 请将下方完整课程压缩包解压到一个<strong>全新的</strong> <code>student_course</code> 文件夹（不要与 <code>zuel_setup_kit</code> 合并）。在 VS Code 中打开 <code>student_course</code>，用 <code>requirements.txt</code> 再运行一次 <strong>Python: Create Environment</strong>（本地缓存的软件包会让安装很快完成），确认 <code>00_setup_check.ipynb</code> 通过，然后删除旧的 <code>zuel_setup_kit</code>。</p>
 </div>
   <div class="btn-row">
-    <a class="btn btn-primary" href="downloads/ZUEL_PreCourse_Setup_Kit.zip">Download Pre-Course Setup Kit ZIP (298 KB) · 下载课前环境配置包（298 KB）</a>
+    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download the full course ZIP (2.0 MB) · 下载完整课程压缩包（2.0 MB）</a>
     <a class="btn btn-accent" href="course/Student_Setup_Handout.pdf">Student_Setup_Handout.pdf · 配置讲义</a>
   </div>
   <div class="links-bar">
@@ -45,7 +45,7 @@
 
 <article class="card" style="margin-bottom: 1rem;">
   <h3>Step 1: Open the workspace folder · 解压并打开工作区文件夹</h3>
-  <p class="en">Download <code>ZUEL_PreCourse_Setup_Kit.zip</code> (298 KB) first and extract the <strong>entire</strong> archive. <code>cd</code> into the extracted <code>zuel_setup_kit</code> folder (the folder that contains <code>requirements.txt</code>) before any later command. If you cloned the public repository, copy <code>zuel_setup_kit</code> out of the clone <strong>before any Git command</strong>, then open the copy. A clone is a parent Git repository. In VS Code choose <strong>File → Open Folder…</strong> and select <code>zuel_setup_kit</code>. You should see <code>00_setup_check.ipynb</code>, <code>requirements.txt</code>, <code>setup_check.py</code>, <code>data/</code>, and <code>readiness_template.txt</code>.</p><p class="zh">请先下载 <code>ZUEL_PreCourse_Setup_Kit.zip</code>（298 KB），并解压<strong>整个</strong>压缩包。先 <code>cd</code> 进入解压后的 <code>zuel_setup_kit</code> 文件夹（其中有 <code>requirements.txt</code>），再运行后面的命令。如果克隆了公开仓库，请在运行任何 Git 命令之前把 <code>zuel_setup_kit</code> 复制到克隆之外，再打开那份副本。克隆本身是上层 Git 仓库。在 VS Code 中选择 <strong>File → Open Folder…</strong>，选中 <code>zuel_setup_kit</code>。你应当看到 <code>00_setup_check.ipynb</code>、<code>requirements.txt</code>、<code>setup_check.py</code>、<code>data/</code> 和 <code>readiness_template.txt</code>。</p>
+  <p class="en">Download the ZIP first (2.0 MB) and extract the <strong>entire</strong> archive to a fresh <code>student_course</code> folder. <code>cd</code> into <code>student_course</code> (the folder that contains <code>requirements.txt</code>) before any later command. In VS Code choose <strong>File → Open Folder…</strong> and select <code>student_course</code>. You should see <code>00_setup_check.ipynb</code>, <code>requirements.txt</code>, <code>setup_check.py</code>, <code>sessions/</code>, <code>slides/</code>, and <code>projects/</code>. If you cloned this repository, copy <code>student_course</code> out of the clone <strong>before any Git command</strong>, then open the copy. A clone is a parent Git repository.</p><p class="zh">请先下载完整压缩包（2.0 MB），并将<strong>整个</strong>压缩包解压到全新的 <code>student_course</code> 文件夹。先 <code>cd</code> 进入 <code>student_course</code>（其中有 <code>requirements.txt</code>），再运行后面的命令。在 VS Code 中选择 <strong>File → Open Folder…</strong>，选中 <code>student_course</code>。你应当看到 <code>00_setup_check.ipynb</code>、<code>requirements.txt</code>、<code>setup_check.py</code>、<code>sessions/</code>、<code>slides/</code> 和 <code>projects/</code>。如果克隆了本仓库，请在运行任何 Git 命令之前把 <code>student_course</code> 复制到克隆之外，再打开那份副本。克隆本身是上层 Git 仓库。</p>
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
@@ -91,25 +91,30 @@ pip install --no-index --find-links=wheels -r requirements.txt</pre>
 
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Step 5: Pre-course finish and local Git in Session 1 · 课前收尾与第 1 课本地 Git</h3>
-  <p class="en">Your pre-course check is complete once <code>00_setup_check.ipynb</code> displays the graph and <strong>121.8994</strong> and <code>setup_check.py</code> passes with your <code>git --version</code>. Copy <code>readiness_template.txt</code> to <code>readiness_report_completed.txt</code>, fill it in, and send it privately. <strong>Do not run <code>git init</code> inside the temporary <code>zuel_setup_kit</code> folder.</strong> Local Git (<code>git rev-parse --show-toplevel</code>, <code>git init -b main</code>, and local name/email) starts later inside the fresh full <code>student_course</code> folder before Session 1.</p><p class="zh">当 <code>00_setup_check.ipynb</code> 显示图形和 <strong>121.8994</strong>，且 <code>setup_check.py</code> 通过并显示 <code>git --version</code> 时，课前环境检查即已完成。请将 <code>readiness_template.txt</code> 复制为 <code>readiness_report_completed.txt</code>，填写后私下发送。<strong>不要在临时的 <code>zuel_setup_kit</code> 文件夹中运行 <code>git init</code>。</strong> 本地 Git（<code>git rev-parse --show-toplevel</code>、<code>git init -b main</code> 及本地姓名/邮箱设置）将在第 1 课前全新的完整 <code>student_course</code> 文件夹中进行。</p>
-  <button type="button" class="copy-btn" data-copy="cmd-git">Copy check</button>
+  <h3>Step 5: Local Git, after the parent-repository check · 上层仓库检查与本地 Git</h3>
+  <p class="en">Local Git does not require GitHub sign-in. Run these commands inside the full <code>student_course</code> folder (never inside <code>zuel_setup_kit</code> or inside a GitHub clone). Copy <code>student_course</code> out of a clone before any Git command. Then run <code>git rev-parse --show-toplevel</code>. If Git says this folder is not a repository, run <code>git init -b main</code>. If it prints this folder, do not init again and start at <code>git status --short</code>. If it prints a parent folder, stop and copy the folder out. Run <code>git config --get user.name</code> and <code>git config --get user.email</code>. Set a local value only when that command prints nothing. The sample lines are examples (<code>Example Student</code>, not a name to overwrite).</p><p class="zh">本地 Git 不需要登录 GitHub。请在完整的 <code>student_course</code> 文件夹中运行以下命令（不要在 <code>zuel_setup_kit</code> 或 GitHub 克隆目录内部运行）。如果这是克隆来的仓库，请先把 <code>student_course</code> 复制出去，再运行任何 Git 命令。然后运行 <code>git rev-parse --show-toplevel</code>。若 Git 提示还不是存储库，再运行 <code>git init -b main</code>。若打印的就是本文件夹，不要再次 init，从 <code>git status --short</code> 开始。若打印的是上层文件夹，请停止并把课程文件夹复制出去。运行 <code>git config --get user.name</code> 和 <code>git config --get user.email</code>。只有当对应命令没有输出时，才设置这一项。示例姓名是 <code>Example Student</code>，不要用它覆盖已经存在的身份。</p>
+  <button type="button" class="copy-btn" data-copy="cmd-git">Copy checks</button>
   <pre id="cmd-git">git --version
+git rev-parse --show-toplevel
 git config --get user.name
 git config --get user.email
-# Do NOT run git init inside zuel_setup_kit.
-# Local git init -b main starts later in the full student_course folder.</pre>
+# Only if Git said "not a git repository":
+# git init -b main
+# Only if a git config --get line printed nothing. Examples:
+# git config --local user.name "Example Student"
+# git config --local user.email "student@example.com"</pre>
+  <p class="en"><small>A new folder such as the Session 7 practice repository under <code>outputs/</code> does not inherit this folder's <code>--local</code> identity. Set a missing value there the same way.</small></p><p class="zh"><small>第 7 课在 <code>outputs/</code> 下新建的练习仓库不会继承这里的 <code>--local</code> 身份。若那里的 <code>git config --get</code> 没有输出，再用同样的方式补上。</small></p>
 </article>
 
 <article class="card">
   <h3>Questions this page answers · 常见问题速答</h3>
-  <p class="en"><strong>Which Python?</strong> 3.14.10 only. Both setup tests fail on any other version. <strong>Which editor?</strong> VS Code only, with the Python and Jupyter extensions. <strong>Pre-course kit vs full ZIP?</strong> Start with <code>ZUEL_PreCourse_Setup_Kit.zip</code> (<code>zuel_setup_kit</code>) now; when the full course ZIP arrives before Session 1, extract it to a fresh <code>student_course</code> folder and run <strong>Python: Create Environment</strong> once there (cached packages make it fast), then delete <code>zuel_setup_kit</code>. <strong>What is a kernel?</strong> The Python that runs the notebook. Pick this folder's <code>.venv</code>. <code>Virtual environment: True</code> means that <code>.venv</code>. <strong>Is internet required?</strong> Yes, to install the packages. The later notebooks and local Git do not need it.</p><p class="zh"><strong>用哪个 Python？</strong> 只能用 3.14.10。其他版本下，两项安装测试都会报错停止。<strong>用哪个编辑器？</strong> 只用 VS Code，并安装 Python 和 Jupyter 扩展。<strong>课前配置包与完整包怎么衔接？</strong> 现在先用 <code>ZUEL_PreCourse_Setup_Kit.zip</code>（<code>zuel_setup_kit</code>）；第 1 课前完整包发布后，解压到全新的 <code>student_course</code> 文件夹并复用缓存再运行一次 <strong>Python: Create Environment</strong>，然后删除 <code>zuel_setup_kit</code>。<strong>内核是什么？</strong> 内核是运行笔记本的 Python。请选择本文件夹的 <code>.venv</code>。<code>Virtual environment: True</code> 表示用的就是这个 <code>.venv</code>。<strong>需要联网吗？</strong> 安装软件包时需要。后面的笔记本和本地 Git 不需要联网。</p>
+  <p class="en"><strong>Which Python?</strong> 3.14.10 only. Both setup tests fail on any other version. <strong>Which editor?</strong> VS Code only, with the Python and Jupyter extensions. <strong>ZIP or clone?</strong> Download the ZIP, extract it to a fresh <code>student_course</code> folder, <code>cd</code> into <code>student_course</code>, and open that folder. A clone is a parent Git repository: copy <code>student_course</code> out before any Git command. <strong>What is a kernel?</strong> The Python that runs the notebook. Pick this folder's <code>.venv</code>. <code>Virtual environment: True</code> means that <code>.venv</code>. <strong>Is internet required?</strong> Yes, to install the packages. The later notebooks do not need it.</p><p class="zh"><strong>用哪个 Python？</strong> 只能用 3.14.10。其他版本下，两项安装测试都会报错停止。<strong>用哪个编辑器？</strong> 只用 VS Code，并安装 Python 和 Jupyter 扩展。<strong>用压缩包还是克隆？</strong> 下载压缩包，解压到全新的 <code>student_course</code> 文件夹后 <code>cd</code> 进入，再打开该文件夹。克隆是上层 Git 仓库：运行任何 Git 命令之前，先把 <code>student_course</code> 复制出去。<strong>内核是什么？</strong> 内核是运行笔记本的 Python。请选择本文件夹的 <code>.venv</code>。<code>Virtual environment: True</code> 表示用的就是这个 <code>.venv</code>。<strong>需要联网吗？</strong> 安装软件包时需要。后面的笔记本不需要联网。</p>
 </article>
 
 </main>
 <footer>
-  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v3 · 2026-12-05 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
-  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v3 · 2026-12-05 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v3.1 · 2026-12-05 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v3.1 · 2026-12-05 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
 </footer>
 <script src="assets/app.js"></script>
 </body>
