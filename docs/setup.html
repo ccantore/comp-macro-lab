@@ -21,10 +21,15 @@
 <main>
 
 <section class="hero">
+  <span class="badge">Release v3 · 2026-12-05</span>
   <h1>Environment Setup · 环境配置</h1>
-  <p class="en">Follow <code>Student_Setup_Handout.pdf</code>. This page uses that same sequence. The course uses <strong>VS Code only</strong>. Google Colab and JupyterLab are not supported.</p><p class="zh">请按 <code>Student_Setup_Handout.pdf</code> 操作。本页步骤与讲义相同。本课程只使用 <strong>VS Code</strong>。不支持 Google Colab 和 JupyterLab。</p>
+  <p class="en">Follow <code>Student_Setup_Handout.pdf</code>. This page uses that same sequence. The course uses <strong>VS Code only</strong>.</p><p class="zh">请按 <code>Student_Setup_Handout.pdf</code> 操作。本页步骤与讲义相同。本课程只使用 <strong>VS Code</strong>。</p>
+  
+<div class="notice">
+  <p class="en"><strong>Pre-course stage ({rel}):</strong> Download the small <strong>Pre-Course Setup Kit</strong> (<code>ZUEL_PreCourse_Setup_Kit.zip</code>, {zip_size}) now to verify Python 3.14.10, VS Code, <code>.venv</code>, packages, and Git. It does not yet contain <code>sessions/</code>, <code>slides/</code>, or <code>projects/</code>. When the full course ZIP is posted before Session 1, extract it to a <strong>fresh</strong> <code>student_course</code> folder (do not merge into <code>zuel_setup_kit</code>), run <strong>Python: Create Environment</strong> once there from cached packages, and delete <code>zuel_setup_kit</code>.</p><p class="zh"><strong>课前配置阶段（{rel}）：</strong> 请先下载精简的<strong>课前环境配置包</strong>（<code>ZUEL_PreCourse_Setup_Kit.zip</code>，{zip_size}），用于验证 Python 3.14.10、VS Code、<code>.venv</code>、软件包与 Git。此配置包暂不包含 <code>sessions/</code>、<code>slides/</code> 或 <code>projects/</code>。待第 1 课前发布完整课程压缩包后，请将其解压到一个<strong>全新的</strong> <code>student_course</code> 文件夹（不要与 <code>zuel_setup_kit</code> 合并），在其中复用本地缓存再运行一次 <strong>Python: Create Environment</strong>，然后删除 <code>zuel_setup_kit</code>。</p>
+</div>
   <div class="btn-row">
-    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download the course ZIP (3.8 MB) · 下载课程压缩包（3.8 MB）</a>
+    <a class="btn btn-primary" href="downloads/ZUEL_PreCourse_Setup_Kit.zip">Download Pre-Course Setup Kit ZIP (418 KB) · 下载课前环境配置包（418 KB）</a>
     <a class="btn btn-accent" href="course/Student_Setup_Handout.pdf">Student_Setup_Handout.pdf · 配置讲义</a>
   </div>
   <div class="links-bar">
@@ -35,20 +40,20 @@
 </section>
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Step 0 · Python 3.14.10, VS Code, and Git</h3>
-  <p class="en">Install standard CPython <strong>3.14.10</strong>, VS Code, and Git. In VS Code install the Microsoft <strong>Python</strong> (<code>ms-python.python</code>) and <strong>Jupyter</strong> (<code>ms-toolsai.jupyter</code>) extensions. The setup notebook fails on any other Python version. On Linux the command is <code>python3</code>. If <code>python3 -m venv</code> fails because <code>venv</code> is missing, run <code>sudo apt install python3-venv</code>. Install 3.14.10 with your package manager, pyenv, or uv.</p><p class="zh">安装标准 CPython <strong>3.14.10</strong>、VS Code 和 Git。在 VS Code 中安装 Microsoft 的 <strong>Python</strong>（<code>ms-python.python</code>）和 <strong>Jupyter</strong>（<code>ms-toolsai.jupyter</code>）扩展。其他 Python 版本下，安装检查笔记本会报错停止。Linux 上的命令是 <code>python3</code>。如果 <code>python3 -m venv</code> 因为缺少 <code>venv</code> 而失败，请运行 <code>sudo apt install python3-venv</code>。请用系统包管理器、pyenv 或 uv 安装 3.14.10。</p>
+  <h3>Step 0: Python 3.14.10, VS Code, and Git · 安装 Python 3.14.10、VS Code 与 Git</h3>
+  <p class="en">Install standard CPython <strong>3.14.10</strong>, VS Code, and Git. In VS Code install the Microsoft <strong>Python</strong> (<code>ms-python.python</code>) and <strong>Jupyter</strong> (<code>ms-toolsai.jupyter</code>) extensions. Both setup tests fail on any other Python version. On Linux the command is <code>python3</code>. If <code>python3 -m venv</code> fails because <code>venv</code> is missing, run <code>sudo apt install python3-venv</code>. Install 3.14.10 with your package manager, pyenv, or uv.</p><p class="zh">安装标准 CPython <strong>3.14.10</strong>、VS Code 和 Git。在 VS Code 中安装 Microsoft 的 <strong>Python</strong>（<code>ms-python.python</code>）和 <strong>Jupyter</strong>（<code>ms-toolsai.jupyter</code>）扩展。其他 Python 版本下，两项安装测试都会报错停止。Linux 上的命令是 <code>python3</code>。如果 <code>python3 -m venv</code> 因为缺少 <code>venv</code> 而失败，请运行 <code>sudo apt install python3-venv</code>。请用系统包管理器、pyenv 或 uv 安装 3.14.10。</p>
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Open the course folder</h3>
-  <p class="en">Download the ZIP first (3.8 MB) and extract the <strong>entire</strong> archive. <code>cd</code> into <code>student_course</code>, the folder that contains <code>requirements.txt</code>, before any later command. In VS Code choose <strong>File → Open Folder…</strong> and select that folder. You should see <code>00_setup_check.ipynb</code>, <code>requirements.txt</code>, <code>setup_check.py</code>, and <code>sessions/</code>. If you cloned this repository, copy <code>student_course</code> out of the clone <strong>before any Git command</strong>, then open the copy. A clone is a parent Git repository.</p><p class="zh">请先下载压缩包（3.8 MB），并解压<strong>整个</strong>压缩包。先 <code>cd</code> 进入 <code>student_course</code>（其中有 <code>requirements.txt</code>），再运行后面的命令。在 VS Code 中选择 <strong>File → Open Folder…</strong>，选中这个文件夹。你应当看到 <code>00_setup_check.ipynb</code>、<code>requirements.txt</code>、<code>setup_check.py</code> 和 <code>sessions/</code>。如果克隆了本仓库，请在运行任何 Git 命令之前把 <code>student_course</code> 复制到克隆之外，再打开那份副本。克隆本身是上层 Git 仓库。</p>
+  <h3>Step 1: Open the workspace folder · 解压并打开工作区文件夹</h3>
+  <p class="en">Download <code>ZUEL_PreCourse_Setup_Kit.zip</code> (418 KB) first and extract the <strong>entire</strong> archive. <code>cd</code> into the extracted <code>zuel_setup_kit</code> folder (the folder that contains <code>requirements.txt</code>) before any later command. If you cloned the public repository, copy <code>zuel_setup_kit</code> out of the clone <strong>before any Git command</strong>, then open the copy. A clone is a parent Git repository. In VS Code choose <strong>File → Open Folder…</strong> and select <code>zuel_setup_kit</code>. You should see <code>00_setup_check.ipynb</code>, <code>requirements.txt</code>, <code>setup_check.py</code>, <code>data/</code>, and <code>readiness_template.txt</code>.</p><p class="zh">请先下载 <code>ZUEL_PreCourse_Setup_Kit.zip</code>（418 KB），并解压<strong>整个</strong>压缩包。先 <code>cd</code> 进入解压后的 <code>zuel_setup_kit</code> 文件夹（其中有 <code>requirements.txt</code>），再运行后面的命令。如果克隆了公开仓库，请在运行任何 Git 命令之前把 <code>zuel_setup_kit</code> 复制到克隆之外，再打开那份副本。克隆本身是上层 Git 仓库。在 VS Code 中选择 <strong>File → Open Folder…</strong>，选中 <code>zuel_setup_kit</code>。你应当看到 <code>00_setup_check.ipynb</code>、<code>requirements.txt</code>、<code>setup_check.py</code>、<code>data/</code> 和 <code>readiness_template.txt</code>。</p>
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Create the course <code>.venv</code></h3>
-  <p class="en">In the Command Palette (<strong>Ctrl+Shift+P</strong> on Windows, <strong>Cmd+Shift+P</strong> on macOS) run <strong>Python: Create Environment</strong>. Choose <strong>Venv</strong>, then Python 3.14.10, then <code>requirements.txt</code>. The virtual environment must be the <code>.venv</code> inside this course folder. On Linux, from that folder: install 3.14.10 with your package manager, pyenv, or uv, then run <code>python3.14 -m venv .venv</code>. Do not use <code>uv venv</code>: that environment has no pip.</p><p class="zh">打开命令面板（Windows 按 <strong>Ctrl+Shift+P</strong>，macOS 按 <strong>Cmd+Shift+P</strong>），运行 <strong>Python: Create Environment</strong>。先选 <strong>Venv</strong>，再选 Python 3.14.10，然后选 <code>requirements.txt</code>。虚拟环境必须是本课程文件夹里的 <code>.venv</code>。在 Linux 上，进入该文件夹后，用包管理器、pyenv 或 uv 安装 3.14.10，再运行 <code>python3.14 -m venv .venv</code>。不要使用 <code>uv venv</code>：那样创建的环境没有 pip。</p>
+  <h3>Step 2: Create the course <code>.venv</code> · 创建课程专用 <code>.venv</code></h3>
+  <p class="en">In the Command Palette (<strong>Ctrl+Shift+P</strong> on Windows, <strong>Cmd+Shift+P</strong> on macOS) run <strong>Python: Create Environment</strong>. Choose <strong>Venv</strong>, then Python 3.14.10, then <code>requirements.txt</code>. The virtual environment must be the <code>.venv</code> inside the folder you opened. On Linux, from that folder: install 3.14.10 with your package manager, pyenv, or uv, then run <code>python3.14 -m venv .venv</code>. Do not use <code>uv venv</code>: that environment has no pip.</p><p class="zh">打开命令面板（Windows 按 <strong>Ctrl+Shift+P</strong>，macOS 按 <strong>Cmd+Shift+P</strong>），运行 <strong>Python: Create Environment</strong>。先选 <strong>Venv</strong>，再选 Python 3.14.10，然后选 <code>requirements.txt</code>。虚拟环境必须是当前打开文件夹里的 <code>.venv</code>。在 Linux 上，进入该文件夹后，用包管理器、pyenv 或 uv 安装 3.14.10，再运行 <code>python3.14 -m venv .venv</code>。不要使用 <code>uv venv</code>：那样创建的环境没有 pip。</p>
   <button type="button" class="copy-btn" data-copy="cmd-linux-venv">Copy Linux</button>
-  <pre id="cmd-linux-venv"># cd into the course folder first (the folder that contains requirements.txt).
+  <pre id="cmd-linux-venv"># cd into the extracted folder first (the folder that contains requirements.txt).
 # If python3 -m venv fails: sudo apt install python3-venv
 # Install Python 3.14.10 with your package manager, pyenv, or uv.
 python3.14 -m venv .venv
@@ -56,8 +61,9 @@ python3.14 -m venv .venv
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Install the packages</h3>
-  <p class="en">If Create Environment did not install the packages, paste only the commands for your system. PyPI first. The Tsinghua index is only a fallback. If pip says <code>from versions: none</code>, rerun the same install <strong>without</strong> <code>-i</code>. Run <code>pip install --no-index --find-links=wheels -r requirements.txt</code> only if a <code>wheels/</code> folder was handed to you. This ZIP does not contain <code>wheels/</code>.</p><p class="zh">如果创建环境时没有装上软件包，只粘贴适用于你系统的命令。先用 PyPI。清华镜像只是备选。如果 pip 提示 <code>from versions: none</code>，请去掉 <code>-i</code> 后重新运行同一条安装命令。只有教师另外发给你 <code>wheels/</code> 文件夹时，才运行 <code>pip install --no-index --find-links=wheels -r requirements.txt</code>。这个压缩包里没有 <code>wheels/</code>。</p>
+  <span class="badge badge-amber">Optional · Fallback only / 可选 · 仅备选方案</span>
+  <h3>Step 3: Install the packages (Optional, fallback only) · 安装软件包（可选，仅备选方案）</h3>
+  <p class="en"><strong>Skip this section</strong> if VS Code's <strong>Python: Create Environment</strong> already installed <code>requirements.txt</code> with no errors. Use these commands <strong>only</strong> if packages did not install, if default PyPI is slow and you need the Tsinghua mirror (<code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code>), or if you created <code>.venv</code> manually in the terminal (e.g., on Linux). Paste only the commands for your system. PyPI first; the Tsinghua index is a fallback. If pip says <code>from versions: none</code>, rerun the same install <strong>without</strong> <code>-i</code>. Run <code>pip install --no-index --find-links=wheels -r requirements.txt</code> only if a <code>wheels/</code> folder was handed to you. This ZIP does not contain <code>wheels/</code>.</p><p class="zh">如果 VS Code 的 <strong>Python: Create Environment</strong> 已经无报错地安装好了 <code>requirements.txt</code>，<strong>请直接跳过本节</strong>。<strong>仅在</strong>以下情况使用本节命令：软件包未自动装上、默认 PyPI 下载过慢需要改用清华镜像（<code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code>），或者你在终端中手动创建了 <code>.venv</code>（例如在 Linux 上）。请只粘贴适用于你系统的命令；优先使用默认 PyPI，清华镜像仅作备选。如果 pip 提示 <code>from versions: none</code>，请去掉 <code>-i</code> 后重新运行同一条安装命令。只有教师另外发给你 <code>wheels/</code> 文件夹时，才运行 <code>pip install --no-index --find-links=wheels -r requirements.txt</code>。这个压缩包里没有 <code>wheels/</code>。</p>
   <button type="button" class="copy-btn" data-copy="cmd-pip-win">Copy Windows</button>
   <button type="button" class="copy-btn" data-copy="cmd-pip-unix">Copy macOS / Linux</button>
   <button type="button" class="copy-btn" data-copy="cmd-wheels">Copy wheels</button>
@@ -75,8 +81,8 @@ pip install --no-index --find-links=wheels -r requirements.txt</pre>
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Run the setup notebook</h3>
-  <p class="en">Open <code>00_setup_check.ipynb</code> from the Explorer. <strong>Select Kernel</strong> and choose the <code>.venv</code> inside this course folder. A kernel is the Python that runs the notebook. <strong>Restart</strong>, then <strong>Run All</strong>. The notebook fails unless Python is 3.14.10 and <code>Virtual environment: True</code> refers to this folder's <code>.venv</code>. You should see a graph and the year-10 value <strong>121.8994</strong>. The notebook does not check Git. Run <code>setup_check.py</code> with that <code>.venv</code> for the Git check.</p><p class="zh">在资源管理器中打开 <code>00_setup_check.ipynb</code>。点击 <strong>Select Kernel</strong>，选择本课程文件夹里的 <code>.venv</code>。内核是运行笔记本的 Python。先 <strong>Restart</strong>，再 <strong>Run All</strong>。除非 Python 是 3.14.10，并且 <code>Virtual environment: True</code> 指的是本文件夹的 <code>.venv</code>，否则笔记本会报错停止。你应当看到一张图，以及第 10 年的数值 <strong>121.8994</strong>。笔记本不检查 Git。请用这个 <code>.venv</code> 运行 <code>setup_check.py</code> 做 Git 检查。</p>
+  <h3>Step 4: Run both setup tests · 运行两项环境测试</h3>
+  <p class="en">Open <code>00_setup_check.ipynb</code> from the Explorer. <strong>Select Kernel</strong> and choose the <code>.venv</code> inside this folder. A kernel is the Python that runs the notebook. <strong>Restart</strong>, then <strong>Run All</strong>. The notebook fails unless Python is 3.14.10 and <code>Virtual environment: True</code> refers to this folder's <code>.venv</code>. You should see a graph and the year-10 value <strong>121.8994</strong>. The notebook does not check Git. Run <code>setup_check.py</code> with that <code>.venv</code> for the Git check; it fails unless Python 3.14.10, this folder's <code>.venv</code>, the numerical checks, and <code>git --version</code> all pass.</p><p class="zh">在资源管理器中打开 <code>00_setup_check.ipynb</code>。点击 <strong>Select Kernel</strong>，选择当前文件夹里的 <code>.venv</code>。内核是运行笔记本的 Python。先 <strong>Restart</strong>，再 <strong>Run All</strong>。除非 Python 是 3.14.10，并且 <code>Virtual environment: True</code> 指的是本文件夹的 <code>.venv</code>，否则笔记本会报错停止。你应当看到一张图，以及第 10 年的数值 <strong>121.8994</strong>。笔记本不检查 Git。请用这个 <code>.venv</code> 运行 <code>setup_check.py</code> 做 Git 检查；除非 Python 3.14.10、当前文件夹的 <code>.venv</code>、数值检查和 <code>git --version</code> 全部通过，否则脚本会报错退出。</p>
   <button type="button" class="copy-btn" data-copy="cmd-setup-check">Copy setup_check.py</button>
   <pre id="cmd-setup-check"># Windows PowerShell
 .\.venv\Scripts\python.exe setup_check.py
@@ -84,31 +90,27 @@ pip install --no-index --find-links=wheels -r requirements.txt</pre>
 ./.venv/bin/python setup_check.py</pre>
 </article>
 
+
 <article class="card" style="margin-bottom: 1rem;">
-  <h3>Local Git, after the parent-repository check</h3>
-  <p class="en">Local Git does not require GitHub sign-in. Copy <code>student_course</code> out of a clone before any Git command. Then run <code>git rev-parse --show-toplevel</code>. If Git says this folder is not a repository, run <code>git init -b main</code>. If it prints this folder, do not init again and start at <code>git status --short</code>. If it prints a parent folder, stop and copy the folder out. Run <code>git config --get user.name</code> and <code>git config --get user.email</code>. Set a local value only when that command prints nothing. The sample lines are examples (<code>Example Student</code>, not a name to overwrite).</p><p class="zh">本地 Git 不需要登录 GitHub。如果这是克隆来的仓库，请先把 <code>student_course</code> 复制出去，再运行任何 Git 命令。然后运行 <code>git rev-parse --show-toplevel</code>。若 Git 提示还不是存储库，再运行 <code>git init -b main</code>。若打印的就是本文件夹，不要再次 init，从 <code>git status --short</code> 开始。若打印的是上层文件夹，请停止并把课程文件夹复制出去。运行 <code>git config --get user.name</code> 和 <code>git config --get user.email</code>。只有当对应命令没有输出时，才设置这一项。示例姓名是 <code>Example Student</code>，不要用它覆盖已经存在的身份。</p>
-  <button type="button" class="copy-btn" data-copy="cmd-git">Copy checks</button>
+  <h3>Step 5: Pre-course finish and local Git in Session 1 · 课前收尾与第 1 课本地 Git</h3>
+  <p class="en">Your pre-course check is complete once <code>00_setup_check.ipynb</code> displays the graph and <strong>121.8994</strong> and <code>setup_check.py</code> passes with your <code>git --version</code>. Copy <code>readiness_template.txt</code> to <code>readiness_report_completed.txt</code>, fill it in, and send it privately. <strong>Do not run <code>git init</code> inside the temporary <code>zuel_setup_kit</code> folder.</strong> Local Git (<code>git rev-parse --show-toplevel</code>, <code>git init -b main</code>, and local name/email) starts later inside the fresh full <code>student_course</code> folder before Session 1.</p><p class="zh">当 <code>00_setup_check.ipynb</code> 显示图形和 <strong>121.8994</strong>，且 <code>setup_check.py</code> 通过并显示 <code>git --version</code> 时，课前环境检查即已完成。请将 <code>readiness_template.txt</code> 复制为 <code>readiness_report_completed.txt</code>，填写后私下发送。<strong>不要在临时的 <code>zuel_setup_kit</code> 文件夹中运行 <code>git init</code>。</strong> 本地 Git（<code>git rev-parse --show-toplevel</code>、<code>git init -b main</code> 及本地姓名/邮箱设置）将在第 1 课前全新的完整 <code>student_course</code> 文件夹中进行。</p>
+  <button type="button" class="copy-btn" data-copy="cmd-git">Copy check</button>
   <pre id="cmd-git">git --version
-git rev-parse --show-toplevel
 git config --get user.name
 git config --get user.email
-# Only if Git said "not a git repository":
-# git init -b main
-# Only if a git config --get line printed nothing. Examples:
-# git config --local user.name "Example Student"
-# git config --local user.email "student@example.com"</pre>
-  <p class="en"><small>A new folder such as the Session 7 practice repository under <code>outputs/</code> does not inherit this folder's <code>--local</code> identity. Set a missing value there the same way.</small></p><p class="zh"><small>第 7 课在 <code>outputs/</code> 下新建的练习仓库不会继承这里的 <code>--local</code> 身份。若那里的 <code>git config --get</code> 没有输出，再用同样的方式补上。</small></p>
+# Do NOT run git init inside zuel_setup_kit.
+# Local git init -b main starts later in the full student_course folder.</pre>
 </article>
 
 <article class="card">
-  <h3>Questions this page answers</h3>
-  <p class="en"><strong>Which Python?</strong> 3.14.10 only. The setup notebook fails on any other version. <strong>Which editor?</strong> VS Code only, with the Python and Jupyter extensions. Colab and JupyterLab are not supported. <strong>ZIP or clone?</strong> Download the ZIP, extract it, <code>cd</code> into <code>student_course</code>, and open that folder. A clone is a parent Git repository: copy <code>student_course</code> out before any Git command. <strong>What is a kernel?</strong> The Python that runs the notebook. Pick this folder's <code>.venv</code>. <code>Virtual environment: True</code> means that <code>.venv</code>. <strong>Is internet required?</strong> Yes, to install the packages. The later notebooks do not need it.</p><p class="zh"><strong>用哪个 Python？</strong> 只能用 3.14.10。其他版本下，安装检查笔记本会报错停止。<strong>用哪个编辑器？</strong> 只用 VS Code，并安装 Python 和 Jupyter 扩展。不支持 Colab 和 JupyterLab。<strong>用压缩包还是克隆？</strong> 下载压缩包，解压后 <code>cd</code> 进入 <code>student_course</code>，再打开该文件夹。克隆是上层 Git 仓库：运行任何 Git 命令之前，先把 <code>student_course</code> 复制出去。<strong>内核是什么？</strong> 内核是运行笔记本的 Python。请选择本文件夹的 <code>.venv</code>。<code>Virtual environment: True</code> 表示用的就是这个 <code>.venv</code>。<strong>需要联网吗？</strong> 安装软件包时需要。后面的笔记本不需要联网。</p>
+  <h3>Questions this page answers · 常见问题速答</h3>
+  <p class="en"><strong>Which Python?</strong> 3.14.10 only. Both setup tests fail on any other version. <strong>Which editor?</strong> VS Code only, with the Python and Jupyter extensions. <strong>Pre-course kit vs full ZIP?</strong> Start with <code>ZUEL_PreCourse_Setup_Kit.zip</code> (<code>zuel_setup_kit</code>) now; when the full course ZIP arrives before Session 1, extract it to a fresh <code>student_course</code> folder and run <strong>Python: Create Environment</strong> once there (cached packages make it fast), then delete <code>zuel_setup_kit</code>. <strong>What is a kernel?</strong> The Python that runs the notebook. Pick this folder's <code>.venv</code>. <code>Virtual environment: True</code> means that <code>.venv</code>. <strong>Is internet required?</strong> Yes, to install the packages. The later notebooks and local Git do not need it.</p><p class="zh"><strong>用哪个 Python？</strong> 只能用 3.14.10。其他版本下，两项安装测试都会报错停止。<strong>用哪个编辑器？</strong> 只用 VS Code，并安装 Python 和 Jupyter 扩展。<strong>课前配置包与完整包怎么衔接？</strong> 现在先用 <code>ZUEL_PreCourse_Setup_Kit.zip</code>（<code>zuel_setup_kit</code>）；第 1 课前完整包发布后，解压到全新的 <code>student_course</code> 文件夹并复用缓存再运行一次 <strong>Python: Create Environment</strong>，然后删除 <code>zuel_setup_kit</code>。<strong>内核是什么？</strong> 内核是运行笔记本的 Python。请选择本文件夹的 <code>.venv</code>。<code>Virtual environment: True</code> 表示用的就是这个 <code>.venv</code>。<strong>需要联网吗？</strong> 安装软件包时需要。后面的笔记本和本地 Git 不需要联网。</p>
 </article>
 
 </main>
 <footer>
-  <span class="en">ZUEL Computational Macroeconomics Laboratory (12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
-  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v3 · 2026-12-05 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v3 · 2026-12-05 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
 </footer>
 <script src="assets/app.js"></script>
 </body>

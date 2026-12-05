@@ -62,15 +62,24 @@ def run_checks():
     print("PASS: figure saved to outputs/setup_growth.png")
 
     git = shutil.which("git")
-    if git:
+    if not git:
+        raise SystemExit(
+            "FAIL: Git was not detected. Install Git, complete the Git step in the guide, and rerun setup_check.py."
+        )
+    try:
         result = subprocess.run([git, "--version"], capture_output=True, text=True, timeout=10)
-        if result.returncode == 0:
-            print("Git:", result.stdout.strip())
-        else:
-            print("ACTION: Git was found but did not run successfully. Complete the Git check in the guide.")
-    else:
-        print("ACTION: Git was not detected. Complete the Git installation step in the guide.")
-    print("NUMERICAL CHECKS PASSED. The notebook does not check Git; this script does. Check the notebook display and GitHub separately.")
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise SystemExit(
+            f"FAIL: Git was found at {git} but could not run ({exc}). Complete the Git step in the guide and rerun setup_check.py."
+        ) from exc
+    if result.returncode != 0:
+        detail = (result.stderr or result.stdout or "").strip()
+        suffix = f" ({detail})" if detail else ""
+        raise SystemExit(
+            f"FAIL: Git was found but 'git --version' failed{suffix}. Complete the Git step in the guide and rerun setup_check.py."
+        )
+    print("Git:", result.stdout.strip())
+    print("ALL LOCAL CHECKS PASSED. Check the notebook display in VS Code and GitHub separately.")
     return data
 
 if __name__ == "__main__":

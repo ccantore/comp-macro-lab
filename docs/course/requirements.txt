@@ -1,4 +1,4 @@
-# v2 course environment.
+# v3 course environment.
 # Requires standard CPython 3.14.10. The setup notebook fails on any other version.
 # Direct dependencies are pinned; transitive dependencies are resolved by pip.
 numpy==2.3.5

@@ -21,16 +21,59 @@
 <main>
 
 <section class="hero">
-  <span class="badge">ZUEL Master's Lab · Release v2</span>
+  <span class="badge badge-amber">ZUEL Master's Lab · Release v3 · 2026-12-05 · Pre-Course Setup</span>
   <h1>Computational Macroeconomics Laboratory · 计算宏观经济学实验</h1>
-  <p class="en">Twelve 90-minute hands-on workshops using macroeconomics to motivate Python, VS Code, local Git, and disciplined AI verification.</p><p class="zh">十二节 90 分钟研究生计算宏观实验课：以宏观经济问题为牵引，系统学习 Python、VS Code、本地 Git 与审慎的 AI 代码核查。</p>
+  <p class="en">Twelve 90-minute Master's workshops using macroeconomic growth models and World Bank cross-country data to build hands-on competence in Python 3.14.10, VS Code, local Git, and disciplined verification of AI coding suggestions. <strong>Start with the Pre-Course Setup Kit below</strong> to install the tools and pass both setup tests while Sessions 1–12 are finalized.</p><p class="zh">十二节 90 分钟研究生计算宏观实验课：以宏观经济增长模型与世界银行跨国数据为牵引，系统培养 Python 3.14.10、VS Code、本地 Git 与审慎核查 AI 代码建议的实操能力。<strong>请先使用下方的课前环境配置包</strong>完成安装并通过两项环境测试；完整 12 课材料定稿后将于第 1 课前发布。</p>
+  
   <div class="btn-row">
-    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download Student Course ZIP · 下载学生完整压缩包</a>
-    <a class="btn btn-accent" href="sessions.html">Browse 12 Sessions & Slides · 查看 12 课讲义与幻灯片</a>
-    <a class="btn btn-ghost" href="course/Start_Here.pdf">Start Here PDF · 新手入门讲义</a>
-    <a class="btn btn-ghost" href="course/Course_Overview.pdf">Course Overview PDF · 课程总览</a>
+    <a class="btn btn-primary" href="downloads/ZUEL_PreCourse_Setup_Kit.zip">Download Pre-Course Setup Kit ZIP (418 KB) · 下载课前环境配置包（418 KB）</a>
+    <a class="btn btn-accent" href="setup.html">Setup Instructions · 环境配置步骤</a>
+    <a class="btn btn-ghost" href="course/Syllabus.pdf">Preliminary Syllabus PDF · 暂定课程教学大纲</a>
+    <a class="btn btn-ghost" href="course/Student_Setup_Handout.pdf">Student_Setup_Handout.pdf · 配置讲义</a>
+    <a class="btn btn-ghost" href="sessions.html">Preview 12-Session Schedule · 预览 12 课安排</a>
   </div>
 </section>
+
+<div class="grid" style="margin-bottom: 1rem;">
+  <article class="card">
+    <span class="badge">Preliminary Syllabus · 暂定课程教学大纲 · Course Aims / 课程目标</span>
+    <h3>What this laboratory is designed to build · 课程定位与目标</h3>
+    <ul class="en">
+      <li>Connect dynamic macroeconomics—compounding growth, deterministic and stochastic Solow models, steady states, the Golden Rule, and AR(1) shocks—directly to clean, inspectable Python code.</li>
+      <li>Establish a reproducible local workflow with Python 3.14.10, VS Code, a course-local <code>.venv</code>, and local Git commits, diffs, and recovery (<code>git restore</code>).</li>
+      <li>Train scientific verification habits: write signed, dated economic predictions before running code, verify stock-flow timing by hand, and critically audit AI suggestions.</li>
+      <li>Build independent empirical and reproducibility judgment via World Bank WDI data, a live model-audit lab (Session 11), and structured policy experiments (Session 12 &amp; Track 2 Solow project).</li>
+    </ul>
+    <ul class="zh">
+      <li>将动态宏观经济学核心内容（复利增长、确定性与随机索洛模型、解析稳态、黄金律与 AR(1) 冲击）直接转化为清晰、可核查的 Python 代码。</li>
+      <li>建立可复现的本地计算工作流：Python 3.14.10、VS Code、课程本地 <code>.venv</code>，以及本地 Git 提交、差异比对与恢复（<code>git restore</code>）。</li>
+      <li>培养严谨验证习惯：运行前写下带符号、标明时点的经济学预测，手工核验存流量时序，并审慎核查 AI 建议。</li>
+      <li>通过世界银行 WDI 数据、第 11 课随堂复现审计及第 12 课综合实验与第二轨个人索洛项目，形成独立的实证与模型核查能力。</li>
+    </ul>
+    <div class="links-bar">
+      <a class="pill" href="course/Syllabus.pdf">Read Preliminary Syllabus PDF · 阅读暂定教学大纲</a>
+    </div>
+  </article>
+
+  <article class="card">
+    <span class="badge badge-amber">Preliminary Syllabus · 暂定课程教学大纲 · Learning Outcomes / 学习成果</span>
+    <h3>By the end of the course, students can · 完成课程后能够</h3>
+    <ul class="en">
+      <li>Configure and verify a reproducible local Python 3.14.10 environment in VS Code (<code>.venv</code>, pinned packages, kernel selection) and track work with local Git.</li>
+      <li>Compute and validate compounding paths and World Bank WDI real GDP per capita growth (Italy &amp; China, 2010–2023), separating index points from percentage points and masking boundaries/gaps.</li>
+      <li>Implement, test, and repair deterministic and stochastic Solow simulators, separating opening stocks from period flows, checking analytical steady states (<code>k*</code>), and catching slicing bugs.</li>
+      <li>Evaluate saving-rate trade-offs (year-0 impact vs. steady state), the Golden Rule (<code>s = α = 1/3</code>) vs. over-saving, depreciation shocks, and persistent AR(1) productivity shocks (<code>A_t = exp(z_t)</code>).</li>
+      <li>Audit and reproduce a computational macro report end-to-end, checking horizon claims against numerical runs and documenting AI checks and model limitations.</li>
+    </ul>
+    <ul class="zh">
+      <li>在 VS Code 中独立配置并验证可复现的本地 Python 3.14.10 环境（<code>.venv</code>、固定版本依赖包与内核选择），并用本地 Git 记录工作历史。</li>
+      <li>计算并核验复利增长路径与世界银行 WDI 实际人均 GDP 增长率（意大利与中国，2010–2023），区分指数点与百分点并屏蔽国界与缺年跳变。</li>
+      <li>编写、校验并修复确定性与随机索洛模拟器，区分期初存量与当期流量，核验解析稳态（<code>k*</code>）并定位切片错位错误。</li>
+      <li>分析储蓄率改革的当期与长期权衡、黄金律（<code>s = α = 1/3</code>）与过度储蓄、折旧率冲击及持续性 AR(1) 生产率冲击（<code>A_t = exp(z_t)</code>）。</li>
+      <li>端到端审计并复现计算宏观报告，核对期限表述与数值结果，并记录 AI 核查与模型局限。</li>
+    </ul>
+  </article>
+</div>
 
 <div class="grid">
   <article class="card">
@@ -70,8 +113,8 @@
 
 </main>
 <footer>
-  <span class="en">ZUEL Computational Macroeconomics Laboratory (12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
-  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v3 · 2026-12-05 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v3 · 2026-12-05 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
 </footer>
 <script src="assets/app.js"></script>
 </body>
