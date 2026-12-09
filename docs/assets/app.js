@@ -24,14 +24,34 @@
         });
       });
     }
+    function selectFallback(el, btn, label) {
+      try {
+        var range = document.createRange();
+        range.selectNodeContents(el);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch (e) {}
+      var lang = document.body.getAttribute('data-lang') || 'both';
+      btn.textContent = lang === 'zh' ? '请按 Ctrl/Cmd+C 复制' : (lang === 'en' ? 'Press Ctrl/Cmd+C' : 'Press Ctrl/Cmd+C · 请手动复制');
+      setTimeout(function() { btn.textContent = label; }, 2500);
+    }
     document.querySelectorAll('[data-copy]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         var target = document.getElementById(btn.getAttribute('data-copy'));
-        if (target && navigator.clipboard) {
-          navigator.clipboard.writeText(target.textContent);
-          var label = btn.textContent;
-          btn.textContent = 'Copied';
-          setTimeout(function() { btn.textContent = label; }, 1500);
+        if (!target) return;
+        var label = btn.textContent;
+        var lang = document.body.getAttribute('data-lang') || 'both';
+        var okText = lang === 'zh' ? '已复制' : (lang === 'en' ? 'Copied' : 'Copied · 已复制');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(target.textContent).then(function() {
+            btn.textContent = okText;
+            setTimeout(function() { btn.textContent = label; }, 1500);
+          }).catch(function() {
+            selectFallback(target, btn, label);
+          });
+        } else {
+          selectFallback(target, btn, label);
         }
       });
     });

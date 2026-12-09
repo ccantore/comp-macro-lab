@@ -17,30 +17,51 @@ def run_checks():
     print("Platform:", platform.system(), platform.machine())
     course_venv = (root / ".venv").resolve()
     in_course_venv = Path(sys.prefix).resolve() == course_venv
-    print("Virtual environment:", in_course_venv)
+    print("Virtual environment (.venv):", in_course_venv)
+
     problems = []
-    if platform.python_version() != "3.14.10":
+    if sys.version_info < (3, 11):
         problems.append(
-            f"This course requires Python 3.14.10, not {platform.python_version()}."
+            f"Python 3.11 or newer is required (found {platform.python_version()}). "
+            "Install the latest Python 3 from https://www.python.org/downloads/."
         )
     if not in_course_venv:
         problems.append(
-            "Use the .venv inside this course folder, next to setup_check.py."
+            "Run setup_check.py with the .venv inside this folder "
+            "(Windows: .\\.venv\\Scripts\\python.exe setup_check.py | "
+            "Mac/Linux: ./.venv/bin/python setup_check.py)."
         )
     if problems:
         raise SystemExit("FAIL: " + " ".join(problems))
 
-    import numpy as np
-    import pandas as pd
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    try:
+        import numpy as np
+        import pandas as pd
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import ipykernel
+    except ImportError as exc:
+        raise SystemExit(
+            f"FAIL: Missing package ({exc}). Install requirements into .venv:\n"
+            "  Windows: .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt\n"
+            "  Mac/Linux: ./.venv/bin/python -m pip install -r requirements.txt\n"
+            "  (If slow in China, add: -i https://pypi.tuna.tsinghua.edu.cn/simple)"
+        ) from exc
 
     print("NumPy:", np.__version__)
     print("pandas:", pd.__version__)
     print("Matplotlib:", matplotlib.__version__)
+    print("ipykernel:", ipykernel.__version__)
 
-    data = pd.read_csv(root / "data" / "illustrative_growth.csv")
+    csv_path = root / "data" / "illustrative_growth.csv"
+    if not csv_path.is_file():
+        raise SystemExit(
+            "FAIL: Missing data/illustrative_growth.csv. "
+            "Unzip the entire course .zip archive before running setup_check.py."
+        )
+
+    data = pd.read_csv(csv_path)
     expected = 100.0 * 1.02 ** 10
     observed = float(data.loc[data["year"] == 10, "gdp_index"].iloc[0])
     assert len(data) == 11, "Expected observations for years 0 to 10."
@@ -64,23 +85,27 @@ def run_checks():
     git = shutil.which("git")
     if not git:
         raise SystemExit(
-            "FAIL: Git was not detected. Install Git, complete the Git step in the guide, and rerun setup_check.py."
+            "FAIL: Git was not detected. Install Git from https://git-scm.com/downloads, "
+            "restart VS Code, and rerun setup_check.py."
         )
     try:
         result = subprocess.run([git, "--version"], capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError) as exc:
         raise SystemExit(
-            f"FAIL: Git was found at {git} but could not run ({exc}). Complete the Git step in the guide and rerun setup_check.py."
+            f"FAIL: Git was found at {git} but could not run ({exc}). "
+            "Complete the Git installer (or Apple Command Line Tools prompt on Mac) and rerun setup_check.py."
         ) from exc
     if result.returncode != 0:
         detail = (result.stderr or result.stdout or "").strip()
         suffix = f" ({detail})" if detail else ""
         raise SystemExit(
-            f"FAIL: Git was found but 'git --version' failed{suffix}. Complete the Git step in the guide and rerun setup_check.py."
+            f"FAIL: Git was found but 'git --version' failed{suffix}. "
+            "Complete the Git setup step (or paste this message to your AI helper) and rerun setup_check.py."
         )
     print("Git:", result.stdout.strip())
-    print("ALL LOCAL CHECKS PASSED. Check the notebook display in VS Code and GitHub separately.")
+    print("ALL LOCAL CHECKS PASSED. Your laptop is ready for Session 1!")
     return data
+
 
 if __name__ == "__main__":
     run_checks()
