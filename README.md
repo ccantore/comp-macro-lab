@@ -1,4 +1,4 @@
-# Computational Macroeconomics Laboratory (ZUEL · Release v4.0) · 计算宏观经济学实验
+# Computational Macroeconomics Laboratory (ZUEL · Release v4.0 · Setup & Session 1) · 计算宏观经济学实验
 
 [![Course Website](https://img.shields.io/badge/Course%20Site-GitHub%20Pages-1f4e79)](https://ccantore.github.io/comp-macro-lab/)
 
@@ -7,7 +7,8 @@ Twelve 90-minute Master's workshops connecting cross-country macro data, the Sol
 - **Course Website (EN + 简体中文):** <https://ccantore.github.io/comp-macro-lab/>
 - **Setup Page (with 1-click AI Setup Prompt):** <https://ccantore.github.io/comp-macro-lab/setup.html>
 - **Preliminary Syllabus PDF (EN + 简体中文 · 暂定):** [`student_course/Syllabus.pdf`](student_course/Syllabus.pdf)
-- **Download Complete Bilingual Student Bundle (Notebooks, Data, Reference PDFs):** [`docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip`](docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip)
+- **Download Bilingual Student Bundle (Setup & Session 1):** [`docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip`](docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip)
+- **Progressive Release Status:** Currently includes **Setup & Session 1**; **Sessions 2–12** materials will be added here progressively alongside the full 12-session syllabus. Once you have set up `student_course` and `.venv`, you can add each new session using its small `Session_XX_Bundle.zip` on the course website without recreating `.venv`.
 - **Extracted Student Folder:** [`student_course/`](student_course/)
 - **Setup Handout PDF (upload directly to an AI chat!):** [`student_course/Student_Setup_Handout.pdf`](student_course/Student_Setup_Handout.pdf)
 

@@ -22,23 +22,27 @@
 
 
 <section class="hero">
-  <span class="badge">Release v4.0 · 2026-12-09</span>
-  <h1>All 12 Lab Sessions · 全部 12 节实验课笔记本</h1>
-  <p class="en">Each 90-minute session runs in a single self-contained bilingual Jupyter notebook combining visual roadmaps, inline schematic diagrams, guided code reading, active AI/diff checks, and local Git checkpoints.</p><p class="zh">每节 90 分钟实验课均在单一自包含双语 Jupyter 笔记本内完成，融合课堂路线图、内嵌原理示意图、代码导读、AI/差异核查与本地 Git 存档。</p>
+  <span class="badge badge-green">Release v4.0 · 2026-12-10 · Session 1 Available · 第 1 课已发布</span>
+  <h1>Session 1 &amp; 12-Session Schedule · 第 1 课与全部 12 课安排</h1>
+  <p class="en"><strong>Session 1</strong> lab materials are live below (and bundled in the main course ZIP). Sessions 2–12 topics and summaries are previewed here and their notebooks, data, and AI files will be released progressively as the course moves forward. <em>Already set up <code>student_course</code> and <code>.venv</code>? Download a newly released session's <strong>Bundle ZIP</strong> and unzip it inside <code>student_course</code> without overwriting earlier work.</em></p><p class="zh"><strong>第 1 课</strong>实验材料现已在下方开放下载（并已打包进课程主压缩包）。第 2–12 课保留完整大纲主题与简介，对应笔记本、数据及 AI 文件将随课程进度陆续发布。<em>已配置好 <code>student_course</code> 与 <code>.venv</code>？后续新课发布后，直接下载对应课次的<strong>单课包（Bundle ZIP）</strong>并解压放入 <code>student_course</code> 即可，无需覆盖已有进度。</em></p>
   <div class="btn-row">
+    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download Course ZIP — Setup &amp; Session 1 (1.3 MB) · 下载课程压缩包（环境配置与第 1 课，1.3 MB）</a>
+    <a class="btn btn-accent" href="setup.html">Setup Instructions · 环境配置步骤</a>
     <a class="btn btn-ghost" href="course/Syllabus.pdf">Preliminary Syllabus PDF · 暂定课程教学大纲</a>
   </div>
 </section>
 <div class="grid">
 
 <article class="card">
-  <span class="badge">Session 01 · 第 1 课 · 90 min</span>
+  <span class="badge badge-green">Session 01 · 第 1 课 · 90 min · Available · 已发布</span>
   <h3>Toolkit Orientation &amp; The Power of Compounding<br><small class="zh">计算工具入门与复利增长的力量</small></h3>
   <p class="en">Master VS Code, .venv, Python assertions, and offline Git in one notebook; compare catch-up growth paths, separate percentage points from index points, audit an AI claim, and make your first commit.</p><p class="zh">在同一笔记本中掌握 VS Code、.venv、Python 断言与离线 Git；比较追赶型复利增长路径、辨析百分点与指数点、核查 AI 推理失误并完成首次提交。</p>
   <div class="links-bar">
     
     <a class="pill pill-amber" href="course/sessions/session_01/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
+    <a class="pill" href="course/sessions/session_01/ai_example.pdf">ai_example.pdf</a>
     <a class="pill" href="course/sessions/session_01/toolkit_visuals.py">toolkit_visuals.py</a>
+    <a class="pill" href="downloads/Session_01_Bundle.zip">Session 01 Bundle ZIP (94 KB) · 单课包</a>
   </div>
 </article>
 <article class="card">
@@ -46,9 +50,7 @@
   <h3>Empirical Macro Data Lab: China &amp; Italy in WDI<br><small class="zh">宏观实证数据实验：WDI 中的中国与意大利</small></h3>
   <p class="en">Analyze real GDP per capita growth, investment shares (I/Y), and consumption vs. investment volatility in pandas, and audit an AI panel script for country-boundary leaks.</p><p class="zh">使用 pandas 分析中意人均实际 GDP 增长率、投资率（I/Y）及消费与投资波动特征，并核查 AI 面板代码的跨国界错位问题。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_02/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_02/panel_visuals.py">panel_visuals.py</a><a class="pill" href="course/sessions/session_02/ai_panel_candidate.py">ai_panel_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -56,9 +58,7 @@
   <h3>The Solow Growth Engine: Stocks, Flows &amp; Convergence<br><small class="zh">索洛增长引擎：存流量时序与稳态收敛</small></h3>
   <p class="en">Read and trace complete Solow simulation code (T+1 opening stocks vs. T flows), verify analytical steady state k* and convergence from below/above, and repair a stock-flow bug via git diff.</p><p class="zh">通读并追踪完整索洛模拟代码（T+1 期初存量与 T 期流量），验证解析稳态 k* 与双向收敛，并通过 git diff 修复存流量错误。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_03/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_03/solow.py">solow.py</a><a class="pill" href="course/sessions/session_03/solow_visuals.py">solow_visuals.py</a><a class="pill" href="course/sessions/session_03/solow_candidate.py">solow_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -66,9 +66,7 @@
   <h3>Solow Policy Lab: Saving Reforms &amp; the Golden Rule<br><small class="zh">索洛政策实验：储蓄率改革与黄金律</small></h3>
   <p class="en">Contrast year-0 consumption sacrifice with steady-state gains, map the Golden Rule (s = alpha) and dynamic inefficiency against China/Italy investment shares, audit an AI policy script, and diagnose Solow&#x27;s blind spots.</p><p class="zh">对比储蓄率改革的当期消费牺牲与长期稳态收益，结合中意投资率定位黄金律（s = alpha）与动态无效，核查 AI 政策评估代码并诊断索洛模型的结构局限。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_04/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_04/policy_visuals.py">policy_visuals.py</a><a class="pill" href="course/sessions/session_04/policy_candidate.py">policy_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -76,9 +74,7 @@
   <h3>Intertemporal Optimization, Euler Equations &amp; Welfare<br><small class="zh">跨期最优化、欧拉方程与福利评估</small></h3>
   <p class="en">Move from fixed saving to optimizing households: discounting beta, the Euler equation, Modified Golden Rule vs. Solow Golden Rule, Consumption-Equivalent Welfare, and structured AI specification prompts.</p><p class="zh">从固定储蓄率迈向家庭跨期最优化：主观贴现因子 beta、欧拉方程、修正黄金律、消费等价福利（CEV）及结构化 AI 规范提示词。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_05/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_05/welfare.py">welfare.py</a><a class="pill" href="course/sessions/session_05/welfare_visuals.py">welfare_visuals.py</a><a class="pill" href="course/sessions/session_05/welfare_candidate.py">welfare_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -86,9 +82,7 @@
   <h3>Dynamic Transition Paths: Optimizing Ramsey vs. Solow<br><small class="zh">动态转轨路径：最优拉姆齐与索洛模型对比</small></h3>
   <p class="en">Trace pure-NumPy sequence-space transitions (predetermined k_0 vs. jump c_0), see why optimizing households smooth consumption via investment, and audit a coding-agent Euler tax patch.</p><p class="zh">追踪纯 NumPy 序列空间转轨求解（既定期初资本 k_0 与跳跃变量 c_0），理解消费平滑与投资波动机制，并演练智能体代码差异审查。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_06/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_06/ramsey.py">ramsey.py</a><a class="pill" href="course/sessions/session_06/ramsey_visuals.py">ramsey_visuals.py</a><a class="pill" href="course/sessions/session_06/ramsey_candidate.py">ramsey_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -96,9 +90,7 @@
   <h3>Expectations &amp; &#x27;News&#x27; Shocks: Announced vs. Surprise Reforms<br><small class="zh">预期与“消息”冲击：预告改革与意外改革</small></h3>
   <p class="en">Compare unanticipated shocks against reforms announced in advance: forward-looking t = 0 adjustment in Ramsey vs. silence in Solow, plus terminal boundary checks.</p><p class="zh">对比意外冲击与提前宣布的改革：拉姆齐模型的前瞻性当期调整与索洛模型的滞后反应，并核查终端边界条件。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_07/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_07/news_visuals.py">news_visuals.py</a><a class="pill" href="course/sessions/session_07/news_candidate.py">news_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -106,9 +98,7 @@
   <h3>Persistent AR(1) Shocks, Impulse Responses &amp; Data Moments<br><small class="zh">持续性 AR(1) 冲击、脉冲响应与数据矩匹配</small></h3>
   <p class="en">Core course milestone: trace AR(1) persistence rho_z vs. shock scale sigma_z, compare simulated consumption/investment volatility ratios to WDI data, and catch log-vs-level bugs.</p><p class="zh">核心阶段里程碑：区分 AR(1) 持续性 rho_z 与冲击尺度 sigma_z，将模拟消费/投资相对波动率与 WDI 数据对照，并排查对数与水平值混淆。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_08/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_08/shocks.py">shocks.py</a><a class="pill" href="course/sessions/session_08/shocks_visuals.py">shocks_visuals.py</a><a class="pill" href="course/sessions/session_08/ar1_candidate.py">ar1_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -116,9 +106,7 @@
   <h3>3-Equation New Keynesian Model: Demand &amp; Cost-Push Shocks<br><small class="zh">三方程新凯恩斯模型：需求冲击与成本推动冲击</small></h3>
   <p class="en">Solve the 3-equation New Keynesian model (Dynamic IS, Phillips Curve, and Taylor Rule) in pure-NumPy sequence space, contrast demand stabilization with cost-push stagflation, and audit a coding-agent inertial Taylor patch.</p><p class="zh">在纯 NumPy 序列空间求解三方程新凯恩斯模型（动态 IS、菲利普斯曲线与泰勒规则），对比需求冲击双重稳定与成本推动型滞胀权衡，并审计智能体利率平滑代码。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_09/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_09/nk3.py">nk3.py</a><a class="pill" href="course/sessions/session_09/nk_visuals.py">nk_visuals.py</a><a class="pill" href="course/sessions/session_09/nk_candidate.py">nk_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -126,9 +114,7 @@
   <h3>Monetary Policy Design, Taylor Principle &amp; Disinflation<br><small class="zh">货币政策设计、泰勒原理与反通胀权衡</small></h3>
   <p class="en">Compare hawkish vs. dovish Taylor rules, trace the disinflation sacrifice frontier, see why violating the Taylor Principle unanchors expectations into sunspot inflation, and audit an agent policy evaluator.</p><p class="zh">比较鹰派与鸽派泰勒规则，描绘反通胀产出牺牲率前沿，验证违背泰勒原理如何引发预期失锚与太阳黑子通胀，并审计智能体政策评估代码。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_10/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_10/taylor_visuals.py">taylor_visuals.py</a><a class="pill" href="course/sessions/session_10/taylor_candidate.py">taylor_candidate.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
@@ -136,27 +122,23 @@
   <h3>Agentic Model Audit &amp; Reproducibility Lab<br><small class="zh">智能体模型审计与可复现性实验</small></h3>
   <p class="en">Commit pristine projects/agent_audit/ before Restart &amp; Run All, catch a Year-0 vs. steady-state memo misclaim, expose resource-accounting and welfare-discounting bugs that reverse an APPROVE verdict, and commit a minimal git diff.</p><p class="zh">在 Restart &amp; Run All 前先提交未修改的 projects/agent_audit/，识别备忘录中的当期与稳态期限错位，揭露逆转政策结论的资源核算遗漏与未贴现福利错误，并提交最小 git diff 修复。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_11/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_11/audit_visuals.py">audit_visuals.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 <article class="card">
   <span class="badge">Session 12 · 第 12 课 · 90 min</span>
-  <h3>Capstone Lab: Growth, Welfare &amp; Stabilization Policy<br><small class="zh">综合实验：长期增长、转轨福利与宏观稳定政策</small></h3>
+  <h3>Final Integrated Policy Lab: Growth, Welfare &amp; Stabilization Policy<br><small class="zh">综合政策实验：长期增长、转轨福利与宏观稳定政策</small></h3>
   <p class="en">Synthesize long-run capital accumulation, Ramsey transition welfare, and New Keynesian stabilization counterfactuals with parameter sensitivity checks and a concise policy memo.</p><p class="zh">综合长期资本积累、拉姆齐转轨福利与新凯恩斯稳定政策反事实分析，完成参数稳健性检验与简明政策备忘录。</p>
   <div class="links-bar">
-    
-    <a class="pill pill-amber" href="course/sessions/session_12/student.ipynb">Lab Notebook (.ipynb) · 实验笔记本</a>
-    <a class="pill" href="course/sessions/session_12/capstone_visuals.py">capstone_visuals.py</a>
+    <span class="pill pill-muted">Materials releasing progressively · 课程材料将随进度陆续发布</span>
   </div>
 </article>
 </div>
 
 </main>
 <footer>
-  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v4.0 · 2026-12-09 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
-  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v4.0 · 2026-12-09 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v4.0 · 2026-12-10 · 12 × 90-minute Master's sessions)</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v4.0 · 2026-12-10 · 12 × 90 分钟硕士实验课）</span>
 </footer>
 <script src="assets/app.js"></script>
 </body>

@@ -117,6 +117,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
   margin-bottom: 0.4rem;
 }
 .badge-amber { background: #fdf0e6; color: var(--amber); }
+.badge-green { background: #e8f5ee; color: #1a6b3c; }
 .links-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.85rem; }
 .pill {
   display: inline-block;
@@ -154,6 +155,20 @@ th { background: var(--tint); color: var(--navy); }
   font-size: 0.75rem;
   cursor: pointer;
 }
+details.upgrade-box {
+  background: #fdf6ec;
+  border: 1px solid #ebc9ad;
+  border-left: 4px solid var(--amber);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+details.upgrade-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--amber);
+}
+details.upgrade-box p { margin: 0.6rem 0 0; }
 footer {
   max-width: 1120px;
   margin: 0 auto;

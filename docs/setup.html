@@ -21,15 +21,15 @@
 <main>
 
 <section class="hero">
-  <span class="badge">Release v4.0 · 2026-12-09</span>
+  <span class="badge">Release v4.0 · 2026-12-10</span>
   <h1>Student Setup Guide (v4) · 学生环境配置指南（AI 逐步引导版）</h1>
   <p class="en">No prior Python experience is needed. Install 3 free programs (Python 3, VS Code, Git), unzip the course folder, create <code>.venv</code>, and run 2 quick test files (15–20 min with internet; 100% offline afterwards).</p><p class="zh">无需任何 Python 基础。只需安装 3 个免费软件（Python 3、VS Code、Git），解压课程文件夹，创建 <code>.venv</code>，并运行 2 个快速测试文件（联网约需 15–20 分钟；完成后课堂全程 100% 离线运行）。</p>
   
 <div class="notice">
-  <p class="en"><strong>Already passed the Pre-Course Setup Kit?</strong> Unzip the full course ZIP below to a <strong>fresh</strong> <code>student_course</code> folder (do not merge into <code>zuel_setup_kit</code>), open <code>student_course</code> in VS Code, run <strong>Python: Create Environment</strong> once with <code>requirements.txt</code> (fast from cached packages), check <code>00_setup_check.ipynb</code>, and delete <code>zuel_setup_kit</code>.</p><p class="zh"><strong>已经完成课前环境配置包？</strong> 请将下方完整课程压缩包解压到一个<strong>全新的</strong> <code>student_course</code> 文件夹（不要与 <code>zuel_setup_kit</code> 合并），在 VS Code 中打开 <code>student_course</code>，用 <code>requirements.txt</code> 再运行一次 <strong>Python: Create Environment</strong>（利用本地缓存很快完成），确认 <code>00_setup_check.ipynb</code> 通过后删除旧的 <code>zuel_setup_kit</code>。</p>
+  <p class="en"><strong>Current release (Setup &amp; Session 1):</strong> Download <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code> (1.3 MB) below and unzip it to a <code>student_course</code> folder to complete setup and run <strong>Session 1</strong>. When Sessions 2–12 are posted later, simply download each new session's small <strong>Bundle ZIP</strong> from the <a href="sessions.html">12 Sessions</a> page and unzip it into your existing <code>student_course</code> folder—no need to recreate <code>.venv</code>.</p><p class="zh"><strong>当前已发布（环境配置与第 1 课）：</strong> 请下载下方 <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code>（1.3 MB）并完整解压到 <code>student_course</code> 文件夹，即可完成环境配置并开展<strong>第 1 课</strong>实验。后续发布第 2–12 课时，只需从<a href="sessions.html">全部课程</a>页下载对应课次的<strong>单课更新包（Bundle ZIP）</strong>并解压放入现有的 <code>student_course</code> 文件夹即可，无需重建 <code>.venv</code>。</p>
 </div>
   <div class="btn-row">
-    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download the full course ZIP (3.6 MB) · 下载完整课程压缩包（3.6 MB）</a>
+    <a class="btn btn-primary" href="downloads/ZUEL_Computational_Macro_Bilingual_Student.zip">Download Course ZIP — Setup &amp; Session 1 (1.3 MB) · 下载课程压缩包（环境配置与第 1 课，1.3 MB）</a>
     <a class="btn btn-accent" href="course/Student_Setup_Handout.pdf">Student_Setup_Handout.pdf · 双语配置讲义</a>
   </div>
   <div class="links-bar">
@@ -45,7 +45,7 @@
     <button type="button" class="copy-btn" data-copy="ai-prompt-en">Copy English AI Prompt</button>
     <pre id="ai-prompt-en" style="white-space: pre-wrap;">I am an economics student with no prior Python experience setting up my computer for a Computational Macroeconomics lab. Please guide me one step at a time in plain beginner language—first ask whether I use Windows, Mac, or Linux, and wait for me to confirm each step (or paste any error message) before moving on:
 1. Install official Python 3 (3.11 or newer) (python.org/downloads on Windows/Mac—on Windows remind me to check "Add python.exe to PATH"!—or python3 + python3-venv via my Linux package manager), VS Code (code.visualstudio.com), and Git (git-scm.com/downloads or Linux package manager). Do not use Anaconda, Conda, Google Colab, or JupyterLab.
-2. Unzip my downloaded course .zip completely into a normal folder (e.g. Desktop or Documents), open VS Code, click File -> Open Folder..., and select that unzipped folder (containing requirements.txt and 00_setup_check.ipynb; click "Yes, I trust the authors" if asked).
+2. Unzip my downloaded course .zip (ZUEL_PreCourse_Setup_Kit.zip for pre-course setup before Session 1, or ZUEL_Computational_Macro_Bilingual_Student.zip once the full course is posted) completely into a normal folder (e.g. Desktop or Documents), open VS Code, click File -> Open Folder..., and select that unzipped folder (zuel_setup_kit or student_course, containing requirements.txt and 00_setup_check.ipynb; click "Yes, I trust the authors" if asked).
 3. In VS Code Extensions (left sidebar), install Microsoft's Python (ms-python.python) and Jupyter (ms-toolsai.jupyter) extensions.
 4. Press Ctrl+Shift+P (Windows/Linux) or Cmd+Shift+P (Mac), run Python: Create Environment -> Venv -> select Python 3 -> check requirements.txt so .venv is created inside this folder (or if creating .venv in Terminal, run py -3 -m venv .venv on Windows or python3 -m venv .venv on Mac/Linux and always install -r requirements.txt using this folder's .venv Python—adding -i https://pypi.tuna.tsinghua.edu.cn/simple if download is slow in China).
 5. Help me run Test 1 (00_setup_check.ipynb with the .venv kernel -> confirm Virtual environment: True, GDP index 121.8994, and a chart) and Test 2 (setup_check.py in VS Code Terminal using .venv -> confirm ALL LOCAL CHECKS PASSED).</pre>
@@ -54,12 +54,14 @@
     <button type="button" class="copy-btn" data-copy="ai-prompt-zh">复制中文 AI 配置提示词</button>
     <pre id="ai-prompt-zh" style="white-space: pre-wrap;">我是一名没有任何 Python 编程经验的经济学研究生，正在为《计算宏观经济学实验》配置电脑。请用通俗易懂的新手语言一步一步带我操作——请先问我用的是 Windows、Mac 还是 Linux，每讲完一步等我确认完成（或把报错发给你）后再进入下一步：
 1. 安装标准版 Python 3（3.11 及以上：Windows/Mac 从 python.org/downloads 下载，Windows 请务必提醒我在安装首页勾选 "Add python.exe to PATH"！Linux 用系统包管理器安装 python3 与 python3-venv）、VS Code（code.visualstudio.com）和 Git（git-scm.com/downloads 或系统包管理器）。不要使用 Anaconda、Conda、Google Colab 或 JupyterLab。
-2. 将我下载好的课程 .zip 压缩包完整解压到普通文件夹（如桌面或文档），打开 VS Code，点击 File -> Open Folder...（文件 -> 打开文件夹），选中解压后的那个文件夹（内含 requirements.txt 和 00_setup_check.ipynb；若弹出信任提示请点击 "Yes, I trust the authors"）。
+2. 将我下载好的课程 .zip 压缩包（第 1 课前初次配置使用 ZUEL_PreCourse_Setup_Kit.zip，完整课程发布后使用 ZUEL_Computational_Macro_Bilingual_Student.zip）完整解压到普通文件夹（如桌面或文档），打开 VS Code，点击 File -> Open Folder...（文件 -> 打开文件夹），选中解压后的文件夹（zuel_setup_kit 或 student_course，内含 requirements.txt 和 00_setup_check.ipynb；若弹出信任提示请点击 "Yes, I trust the authors"）。
 3. 在 VS Code 左侧 Extensions（扩展）面板中，安装 Microsoft 官方的 Python（ms-python.python）和 Jupyter（ms-toolsai.jupyter）两个插件。
 4. 按 Ctrl+Shift+P（Windows/Linux）或 Cmd+Shift+P（Mac）打开命令面板，运行 Python: Create Environment -> Venv -> 选择 Python 3 -> 勾选 requirements.txt，在当前文件夹内创建 .venv。（若改用终端创建 .venv，请先运行 py -3 -m venv .venv 或 python3 -m venv .venv，再用当前文件夹 .venv 的 Python 安装 -r requirements.txt；若国内网络较慢，请加上清华镜像 -i https://pypi.tuna.tsinghua.edu.cn/simple。）
 5. 带我运行两个测试文件：测试 1（在 VS Code 打开 00_setup_check.ipynb，右上角内核选 .venv 并点击 Run All，确认看到 Virtual environment: True、数值 121.8994 和折线图）与测试 2（在 VS Code 终端用 .venv 运行 setup_check.py，确认最后一行输出 ALL LOCAL CHECKS PASSED）。</pre>
   </div>
 </article>
+
+<h2 style="margin: 1.4rem 0 0.85rem; color: var(--navy); font-size: 1.25rem;">Or, if you want to do it yourself · 或者，如果你想自己动手配置</h2>
 
 <article class="card" style="margin-bottom: 1rem;">
   <h3>Step 1: Install Python 3, VS Code, and Git · 安装 Python 3、VS Code 与 Git</h3>
@@ -77,7 +79,7 @@
 
 <article class="card" style="margin-bottom: 1rem;">
   <h3>Step 2: Unzip the folder and open it in VS Code · 解压并在 VS Code 中打开文件夹</h3>
-  <p class="en">Download <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code> (3.6 MB) and <strong>extract the entire archive</strong> to a normal folder (never open files directly inside a <code>.zip</code>). In VS Code, click <strong>File → Open Folder…</strong> and select the unzipped <code>student_course</code> folder (containing <code>requirements.txt</code>, <code>00_setup_check.ipynb</code>, and <code>sessions/</code>; click <strong>"Yes, I trust the authors"</strong> if asked). <em>If you cloned from GitHub instead of downloading the ZIP, copy <code>student_course</code> outside the clone before opening it.</em></p><p class="zh">下载 <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code>（3.6 MB），并将<strong>整个压缩包完整解压</strong>到普通文件夹（切勿直接在压缩包内双击文件）。在 VS Code 中点击 <strong>File → Open Folder…</strong>（文件 → 打开文件夹），选中解压后的 <code>student_course</code> 文件夹（包含 <code>requirements.txt</code>、<code>00_setup_check.ipynb</code> 和 <code>sessions/</code>；若弹出信任提示请点击 <strong>"Yes, I trust the authors"</strong>）。<em>若从 GitHub 克隆仓库而非下载压缩包，请先将 <code>student_course</code> 复制到克隆目录之外再打开。</em></p>
+  <p class="en">Download the course <code>.zip</code> (<code>ZUEL_PreCourse_Setup_Kit.zip</code> for pre-course setup before Session 1, or <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code> once the full course is posted) and <strong>extract the entire archive</strong> to a normal folder (never open files directly inside a <code>.zip</code>). In VS Code, click <strong>File → Open Folder…</strong> and select the unzipped folder itself (<code>zuel_setup_kit</code> or <code>student_course</code> — containing <code>requirements.txt</code> and <code>00_setup_check.ipynb</code>; click <strong>"Yes, I trust the authors"</strong> if asked). <em>If you cloned from GitHub instead of downloading the ZIP, copy that folder outside the clone before opening it.</em></p><p class="zh">下载课程 <code>.zip</code> 压缩包（第 1 课前初次配置请使用 <code>ZUEL_PreCourse_Setup_Kit.zip</code>，完整课程发布后请使用 <code>ZUEL_Computational_Macro_Bilingual_Student.zip</code>），并将<strong>整个压缩包完整解压</strong>到普通文件夹（切勿直接在压缩包内双击文件）。在 VS Code 中点击 <strong>File → Open Folder…</strong>（文件 → 打开文件夹），选中解压后的文件夹本身（<code>zuel_setup_kit</code> 或 <code>student_course</code>，包含 <code>requirements.txt</code> 和 <code>00_setup_check.ipynb</code>；若弹出信任提示请点击 <strong>"Yes, I trust the authors"</strong>）。<em>若从 GitHub 克隆仓库而非下载压缩包，请先将该文件夹复制到克隆目录之外再打开。</em></p>
 </article>
 
 <article class="card" style="margin-bottom: 1rem;">
@@ -123,6 +125,11 @@ git config --get user.email</pre>
 git config --local user.email "you@example.com"</pre>
 </article>
 
+<details class="upgrade-box">
+  <summary><span class="en">Already passed the Pre-Course Setup Kit (<code>zuel_setup_kit</code>)? Click to expand upgrade steps</span><span class="en zh"> · </span><span class="zh">已经完成课前环境配置包（<code>zuel_setup_kit</code>）？点击展开升级步骤</span></summary>
+  <p class="en">Unzip the course ZIP (<code>ZUEL_Computational_Macro_Bilingual_Student.zip</code>) to a <strong>fresh</strong> <code>student_course</code> folder (do not merge into <code>zuel_setup_kit</code>), open <code>student_course</code> in VS Code, run <strong>Python: Create Environment</strong> once with <code>requirements.txt</code> (fast from cached packages), check <code>00_setup_check.ipynb</code>, and delete <code>zuel_setup_kit</code>.</p><p class="zh">请将课程压缩包（<code>ZUEL_Computational_Macro_Bilingual_Student.zip</code>）解压到一个<strong>全新的</strong> <code>student_course</code> 文件夹（不要与 <code>zuel_setup_kit</code> 合并），在 VS Code 中打开 <code>student_course</code>，用 <code>requirements.txt</code> 再运行一次 <strong>Python: Create Environment</strong>（利用本地缓存很快完成），确认 <code>00_setup_check.ipynb</code> 通过后删除旧的 <code>zuel_setup_kit</code>。</p>
+</details>
+
 <article class="card">
   <h3>Stuck? Quick help · 遇到报错怎么办？</h3>
   <p class="en">Copy the exact error message (or screenshot) and paste it into your AI chat—it will point out the exact click or command to fix it. If anything is still unresolved before Session 1, bring your laptop and error message to class; we can fix it together in the first minutes, pair you with a classmate, or use a classroom machine.</p><p class="zh">请直接复制报错文字（或截图）发给你的 AI 助手，它会立刻告诉你需要补哪一步。如果上课前仍未解决也无需担心，带上电脑和报错信息来第 1 课即可，我们会在开课前几分钟现场协助解决，或安排结对及使用教室备用电脑。</p>
@@ -130,8 +137,8 @@ git config --local user.email "you@example.com"</pre>
 
 </main>
 <footer>
-  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v4.0 · 2026-12-09 · 12 × 90-minute Master's sessions) · Works offline and on GitHub Pages without external CDNs.</span><br>
-  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v4.0 · 2026-12-09 · 12 × 90 分钟硕士实验课）· 支持离线 U 盘运行及 GitHub Pages 访问，不依赖外部 CDN。</span>
+  <span class="en">ZUEL Computational Macroeconomics Laboratory (Release v4.0 · 2026-12-10 · 12 × 90-minute Master's sessions)</span><br>
+  <span class="zh">中南财经政法大学 计算宏观经济学实验课程（Release v4.0 · 2026-12-10 · 12 × 90 分钟硕士实验课）</span>
 </footer>
 <script src="assets/app.js"></script>
 </body>

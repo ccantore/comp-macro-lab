@@ -1,8 +1,0 @@
-# Executive Policy Memo · Public Infrastructure Pull Request (projects/agent_audit/)
-# Program: Permanent g_public = 0.12 per worker from Year 0; +8% TFP (A = 1.08) from Year 3 onward (t_build = 3).
-# Edit ONLY the four audited fields below after repairing agent_policy_pr.py and rerunning policy_report.ipynb:
-
-impact_consumption_pct: +12.24
-steady_state_consumption_pct: +12.24
-welfare_ce_pct: +11.12
-verdict: APPROVE
