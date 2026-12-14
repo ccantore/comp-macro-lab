@@ -1,0 +1,71 @@
+# AI Prompt & Offline Reference for Session 2 (Panel Growth & API Download)
+
+## Part A · Live AI Prompt for Panel Annual Growth (`ai_verify.py`)
+
+### 1. Prompt to submit to your AI assistant
+
+Copy and paste this prompt into **DeepSeek**, **Kimi**, or **Qwen** (China) or **ChatGPT**, **Claude**, or **Gemini** (international):
+
+> Using only `pandas` (no extra packages, no type hints), write a beginner-friendly Python function `add_annual_growth(panel, level_col, out_col)` for a stacked multi-country panel DataFrame with columns `country_code`, `year`, and `level_col`.
+>
+> Requirements:
+> 1. Return a copy sorted by `["country_code", "year"]` with a clean integer index (`reset_index(drop=True)`).
+> 2. Compute annual percentage growth `100.0 * (Y_t / Y_{t-1} - 1.0)` strictly **within each country** so a new country's first observation is `NaN`.
+> 3. Guard against **missing calendar years** inside a country: if `year` jumps by more than `1` (for example `2019 -> 2021`), set that observation's annual growth to `NaN` rather than reporting a multi-year change.
+
+### 2. Realistic offline reference output (modern AI response)
+
+```python
+import pandas as pd
+
+
+def add_annual_growth(panel, level_col, out_col):
+    df = panel.sort_values(["country_code", "year"]).reset_index(drop=True).copy()
+    by_country = df.groupby("country_code", sort=False)
+
+    prev_level = by_country[level_col].shift(1)
+    consecutive = by_country["year"].diff().eq(1)
+
+    raw_growth = 100.0 * (df[level_col] / prev_level - 1.0)
+    df[out_col] = raw_growth.where(consecutive)
+    return df
+```
+
+### 3. What to compare against our class benchmark
+
+Modern LLMs almost always remember `.groupby("country_code")` when told a DataFrame contains multiple countries—yet **two realistic subtleties** still separate a casual AI answer from a bulletproof macroeconomic panel script:
+
+1. **Missing calendar years (`2019 -> 2021`):** Calling `.groupby("country_code")[level_col].pct_change() * 100` passes every balanced panel check cleanly, yet **silently computes a 2-year jump as "annual" growth** whenever an intermediate year is missing! Our Block 5 harness tests an explicit `2019 -> 2021` gap so you can see whether your AI remembered `by_country["year"].diff().eq(1)`.
+2. **Units (`%` vs. decimal):** Verify your AI multiplies by `100.0` (matching our class Italy mean of **`+0.24%`**) rather than returning decimal growth (`0.0024`).
+
+---
+
+## Part B · Full AI Chatbot Dialogue for Downloading WDI Data via an API Link
+
+### Turn 1 — Vague beginner prompt
+
+> *"How do I download China and Italy real GDP per capita from 2000 to 2023 from the World Bank in Python?"*
+
+**Chatbot Reply #1 (reject — installs extra packages outside `.venv`):**
+
+```python
+# pip install wbgapi requests
+import wbgapi as wb
+df = wb.data.DataFrame("NY.GDP.PCAP.KD", ["CHN", "ITA"], time=range(2000, 2024))
+```
+
+### Turn 2 — Structured constraint prompt (copy & test in DeepSeek / Kimi / Qwen / ChatGPT)
+
+> *"Do not install any new packages—I am a beginner using a locked `.venv` that already has `pandas`. Give me a direct public API CSV download link for World Bank WDI indicator `NY.GDP.PCAP.KD` (constant 2015 US\$) for `CHN` and `ITA` (for example via the [DBnomics WDI API](https://api.db.nomics.world/v22/series?series_ids=WB/WDI/A-NY.GDP.PCAP.KD-CHN,WB/WDI/A-NY.GDP.PCAP.KD-ITA&format=csv) with `format=csv`) so I can read it in one line with `pd.read_csv(url)`, rename the columns, check `2020–2023` against my local CSV, and save a frozen copy."*
+
+**Chatbot Reply #2 (accepted & verified in Block 6):**
+
+```python
+api_csv_url = (
+    "https://api.db.nomics.world/v22/series"
+    "?series_ids=WB/WDI/A-NY.GDP.PCAP.KD-CHN,WB/WDI/A-NY.GDP.PCAP.KD-ITA&format=csv"
+)
+live_df = pd.read_csv(api_csv_url)
+live_df.columns = ["year", "chn_live_gdp", "ita_live_gdp"]
+# Once verified, freeze your dated local copy: live_df.to_csv("frozen_snapshot.csv", index=False)
+```
