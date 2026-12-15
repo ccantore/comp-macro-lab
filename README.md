@@ -6,6 +6,7 @@ Twelve 90-minute Master's workshops connecting cross-country macro data, the Sol
 
 - **Course Website (EN + 简体中文):** <https://ccantore.github.io/comp-macro-lab/>
 - **Setup Page (with 1-click AI Setup Prompt):** <https://ccantore.github.io/comp-macro-lab/setup.html>
+- **Course Introduction Slides PDF (EN + 简体中文 · 课程导论幻灯片):** [`docs/course/Course_Intro_Slides.pdf`](docs/course/Course_Intro_Slides.pdf)
 - **Preliminary Syllabus PDF (EN + 简体中文 · 暂定):** [`student_course/Syllabus.pdf`](student_course/Syllabus.pdf)
 - **Download Complete Bilingual Student Bundle (Notebooks, Data, Reference PDFs):** [`docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip`](docs/downloads/ZUEL_Computational_Macro_Bilingual_Student.zip)
 - **Extracted Student Folder:** [`student_course/`](student_course/)
