@@ -1,0 +1,49 @@
+# AI Prompt & Offline Reference for Session 6 (Euler Capital-Tax Timing Check)
+
+## 1. Prompt to submit to your AI assistant
+
+Copy and paste this prompt into **DeepSeek**, **Kimi**, or **Qwen** (China) or **ChatGPT**, **Claude**, or **Gemini** (international):
+
+> Using only `numpy` (no extra packages, no type hints), write a beginner-friendly Python function `ramsey_tax_euler_ai(capital, tech_path, tau_k_path, beta=0.96, sigma=1.0, delta=0.10, alpha=1.0 / 3.0)` extending our sequence-space Ramsey Euler residual with an annual capital-income tax rate $\tau^k_t$ (rebated lump-sum to households, so aggregate consumption remains $c_t = y_t - i_t$):
+>
+> $$c_t^{-\sigma} = \beta \, c_{t+1}^{-\sigma} \left[1 - \delta + (1 - \tau^k_{t+1}) \alpha A_{t+1} k_{t+1}^{\alpha - 1}\right]$$
+>
+> Requirements:
+> 1. `capital` has length `T + 1` (`k[0], ..., k[T]`), while `tech_path` and `tau_k_path` each have length `T` (`0 .. T - 1`).
+> 2. Period-$t$ output is `tech_path * (capital[:-1] ** alpha)`, investment is `capital[1:] - (1 - delta) * capital[:-1]`, and consumption is `output - investment`.
+> 3. Return the length-`(T - 1)` array of Euler residuals `beta * ((consumption[1:] / consumption[:-1]) ** (-sigma)) * gross_return_next - 1.0`, where period-$(t+1)$ capital income is taxed at `tau_k_path[1:]` and evaluated at interior opening stocks `capital[1:-1]`.
+
+## 2. Realistic offline reference output (modern AI response)
+
+```python
+import numpy as np
+
+
+def ramsey_tax_euler_ai(
+    capital,
+    tech_path,
+    tau_k_path,
+    beta=0.96,
+    sigma=1.0,
+    delta=0.10,
+    alpha=1.0 / 3.0,
+):
+    k_open = capital[:-1]
+    k_next = capital[1:]
+
+    output = tech_path * (k_open ** alpha)
+    investment = k_next - (1.0 - delta) * k_open
+    consumption = output - investment
+
+    after_tax_mpk_next = (1.0 - tau_k_path[1:]) * alpha * tech_path[1:] * (capital[1:-1] ** (alpha - 1.0))
+    gross_return_next = 1.0 - delta + after_tax_mpk_next
+    euler_rhs = beta * ((consumption[1:] / consumption[:-1]) ** (-sigma)) * gross_return_next
+    return euler_rhs - 1.0
+```
+
+## 3. What to compare against our class benchmark
+
+When checking your live AI's function in Block 5, notice why **dynamic transition tests** are essential even when an AI passes a flat steady-state test (`0.0000` residual):
+
+1. **Forward-looking tax date (`tau_k_path[1:]` vs. `tau_k_path[:-1]`):** Saving at date $t$ earns capital income at date $t + 1$, which is taxed at `tau_k_path[1:]`. On a flat steady state ($\tau^k_t \equiv 0$) both slices agree, so Block 5 tests a time-varying tax cut (`tau_k[0] = 0.25 -> 0.0` at $t \ge 1$).
+2. **Interior capital slice (`capital[1:-1]` vs. `capital[:-2]`):** Because `capital` has `T + 1` entries (`0 .. T`), the `T - 1` next-period opening stocks $k_1, \dots, k_{T-1}$ are `capital[1:-1]`. Block 5 checks dynamic paths with both $\sigma = 1.0$ and $\sigma = 2.0$.

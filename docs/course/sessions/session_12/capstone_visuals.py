@@ -33,7 +33,7 @@ def _arrow(ax, x0, y0, x1, y1, color="#1f4e79"):
 
 
 def show_macro_synthesis_map():
-    """Render a two-panel schematic uniting Acts I-III and the Economist-in-the-Loop sign-off gate."""
+    """Render a two-panel schematic uniting Acts I-III and the four-invariant policy sign-off gate."""
     navy = "#1f4e79"
     amber = "#a34a00"
     green = "#1f6f43"
@@ -106,7 +106,7 @@ def show_macro_synthesis_map():
         color=slate,
     )
 
-    # --- Panel B: Economist-in-the-Loop Policy Memo Gate ---
+    # --- Panel B: Chief Economist Four-Invariant Policy Memo Gate ---
     ax_bot.set_xlim(0.0, 1.0)
     ax_bot.set_ylim(0.0, 1.0)
     ax_bot.axis("off")

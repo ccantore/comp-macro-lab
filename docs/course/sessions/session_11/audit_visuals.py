@@ -1,4 +1,4 @@
-"""Inline Matplotlib schematic for Session 11 (Agentic Model Audit & Reproducibility Protocol)."""
+"""Inline Matplotlib schematic for Session 11 (AI-Assisted Policy Extension & Reproducibility Lab)."""
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
@@ -32,8 +32,8 @@ def _arrow(ax, x0, y0, x1, y1, color="#1f4e79"):
     ax.add_patch(arr)
 
 
-def show_agent_audit_protocol_map():
-    """Render a two-panel schematic of the Economist-in-the-Loop reproducibility and PR audit protocol."""
+def show_policy_audit_protocol_map():
+    """Render a two-panel schematic of the three-layer reproducibility and specification audit protocol."""
     navy = "#1f4e79"
     amber = "#a34a00"
     green = "#1f6f43"
@@ -42,15 +42,15 @@ def show_agent_audit_protocol_map():
 
     fig, (ax_top, ax_bot) = plt.subplots(2, 1, figsize=(10.5, 5.8), layout="constrained")
 
-    # --- Panel A: Reproducible Agentic Pull-Request Audit Workflow ---
+    # --- Panel A: Reproducible Multi-File Policy Audit Workflow ---
     ax_top.set_xlim(0.0, 1.0)
     ax_top.set_ylim(0.0, 1.0)
     ax_top.axis("off")
     ax_top.text(
         0.01,
         0.93,
-        "A. Reproducible Agentic Audit Workflow: Pristine Baseline -> Independent Tests -> Minimal git diff",
-        fontsize=10.1,
+        "A. Reproducible Policy Audit Workflow: Pristine Baseline -> Independent Benchmark -> Minimal git diff",
+        fontsize=10.0,
         fontweight="bold",
         color=navy,
     )
@@ -62,7 +62,7 @@ def show_agent_audit_protocol_map():
         0.285,
         0.52,
         "1. Pristine Git Commit",
-        "Commit projects/agent_audit/ first",
+        "Commit projects/policy_audit/ first",
         "Locks received baseline for git diff",
         navy,
         "#edf3f8",
@@ -73,9 +73,9 @@ def show_agent_audit_protocol_map():
         0.26,
         0.285,
         0.52,
-        "2. Rerun & Macro Invariants",
-        "Restart & Run All + assert suite",
-        "Tests memo horizons & Y = C + I + G",
+        "2. Rerun & Spec Checks",
+        "Restart & Run All + class benchmark",
+        "Tests memo, G_t timing & lambda_CE",
         amber,
         "#fdf0e6",
     )
@@ -85,9 +85,9 @@ def show_agent_audit_protocol_map():
         0.26,
         0.285,
         0.52,
-        "3. Narrow Fix & Sign-Off",
-        "Repair .py + update policy_memo.txt",
-        "Verify git diff & commit verdict",
+        "3. Align & Sign Off",
+        "Update policy_pr.py & policy_memo.txt",
+        "Inspect git diff & commit verdict",
         green,
         "#eaf5ef",
     )
@@ -106,15 +106,15 @@ def show_agent_audit_protocol_map():
         color=slate,
     )
 
-    # --- Panel B: Why Smooth Plots & Solver Convergence Are NOT Enough ---
+    # --- Panel B: Why Smooth Plots & Exact Steady States Are NOT Enough ---
     ax_bot.set_xlim(0.0, 1.0)
     ax_bot.set_ylim(0.0, 1.0)
     ax_bot.axis("off")
     ax_bot.text(
         0.01,
         0.93,
-        "B. Why Naive 'Run All' Rubber-Stamping Fails vs. Independent Economist-in-the-Loop Invariants",
-        fontsize=10.1,
+        "B. Why Exact Steady States & 'Run All' Are Not Enough vs. Independent Specification Checks",
+        fontsize=10.0,
         fontweight="bold",
         color=navy,
     )
@@ -125,9 +125,9 @@ def show_agent_audit_protocol_map():
         0.26,
         0.435,
         0.52,
-        "Naive Check: 'No Errors & Smooth Plot' (TRAP!)",
-        "Solver max |Euler| = 1.44e-15 on WRONG equations",
-        "Rubber-stamps a fake +11.12% 'APPROVE' boom!",
+        "Unchecked Draft: Exact Steady State (+2.01%)",
+        "Delays G_t until t >= 3 + 80-yr simple mean",
+        "Produces plausible +1.35% 'APPROVE' verdict!",
         red,
         "#fdecec",
     )
@@ -137,8 +137,8 @@ def show_agent_audit_protocol_map():
         0.26,
         0.435,
         0.52,
-        "Economist Audit: Horizon + Accounting + Welfare",
-        "Enforces Y = C + I + G & discounted lambda_CE",
+        "Verified Benchmark: Timing + Discounted CE",
+        "Enforces G_t = 0.12 from t >= 0 & beta = 0.96",
         "Uncovers -7.67% impact & -0.89% 'REJECT' truth!",
         green,
         "#eaf5ef",
@@ -149,10 +149,10 @@ def show_agent_audit_protocol_map():
     ax_bot.text(
         0.50,
         0.09,
-        "Internal convergence proves Newton solved the coded equations — NOT that the coded equations obey macroeconomics!",
+        "Two clean models can match the exact same steady state yet reach opposite policy verdicts on transition timing & discounting!",
         ha="center",
         va="center",
-        fontsize=8.1,
+        fontsize=8.0,
         fontweight="bold",
         color=slate,
     )

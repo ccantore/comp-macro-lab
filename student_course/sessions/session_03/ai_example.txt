@@ -1,0 +1,41 @@
+# AI Prompt & Offline Reference for Session 3 (Solow Engine Benchmark Check)
+
+## 1. Prompt to submit to your AI assistant
+
+Copy and paste this prompt into **DeepSeek**, **Kimi**, or **Qwen** (China) or **ChatGPT**, **Claude**, or **Gemini** (international):
+
+> Using only `numpy` (no extra packages, no type hints), write a beginner-friendly Python function `simulate_solow_ai(k0, steps, s=0.20, delta=0.10, alpha=1.0 / 3.0)` for the discrete-time Solow growth model ($A = 1$):
+>
+> $$y_t = k_t^\alpha, \qquad i_t = s y_t, \qquad k_{t+1} = (1 - \delta) k_t + i_t$$
+>
+> Requirements:
+> 1. `capital` is a 1-D NumPy array of length `steps + 1` storing opening stocks $k_0, k_1, \dots, k_{\text{steps}}$ starting at `capital[0] = float(k0)`.
+> 2. `output` is a 1-D NumPy array of length `steps` storing period flows $y_0, \dots, y_{\text{steps} - 1}$ produced from **opening** capital `capital[:-1]`.
+> 3. Return `(capital, output)`.
+
+## 2. Realistic offline reference output (modern AI response)
+
+```python
+import numpy as np
+
+
+def simulate_solow_ai(k0, steps, s=0.20, delta=0.10, alpha=1.0 / 3.0):
+    capital = np.zeros(steps + 1, dtype=float)
+    output = np.zeros(steps, dtype=float)
+    capital[0] = float(k0)
+
+    for t in range(steps):
+        k = capital[t]
+        y = k ** alpha
+        output[t] = y
+        capital[t + 1] = (1.0 - delta) * k + s * y
+
+    return capital, output
+```
+
+## 3. What to compare against our class benchmark
+
+Modern AI assistants know the textbook Solow law of motion well. When comparing your live AI's reply against our class simulator (`y[0] = 0.5000`, `k[1] = 0.2125`, `k[40] = 2.5882`), check **two realistic array/timing conventions**:
+
+1. **Stock length (`steps + 1`) vs. flow length (`steps`):** Without an explicit convention, many AI models return `output` of length `steps + 1` (including period `T`) or both arrays of length `steps`. Our Block 5 harness checks `(len(capital), len(output)) == (steps + 1, steps)`.
+2. **Opening capital timing (`y[0] == k0 ** alpha`):** Verify that period-`0` output is computed from inherited opening capital `k[0] = 0.125` (`y[0] = 0.5000`), not end-of-period `k[1]`.

@@ -1,0 +1,44 @@
+# AI Prompt & Offline Reference for Session 8 (AR(1) Persistence & Log-Level Check)
+
+## 1. Prompt to submit to your AI assistant
+
+Copy and paste this prompt into **DeepSeek**, **Kimi**, or **Qwen** (China) or **ChatGPT**, **Claude**, or **Gemini** (international):
+
+> Using only `numpy` (no extra packages, no type hints), write a beginner-friendly Python function `ar1_productivity_ai(steps, rho_z=0.90, sigma_z=0.025, innovations=None, seed=2026, z0=0.0)` simulating AR(1) log productivity and level TFP:
+>
+> $$z_{t+1} = \rho_z z_t + \sigma_z \varepsilon_{t+1}, \qquad A_t = \exp(z_t)$$
+>
+> Requirements:
+> 1. Set `z_path[0] = float(z0)` (no shock added at `t = 0`). If `innovations is None`, draw standard normal `eps = np.random.default_rng(seed).standard_normal(steps)` with `eps[0] = 0.0`; otherwise use `eps = np.asarray(innovations, dtype=float)`.
+> 2. Update `z_path[t + 1] = rho_z * z_path[t] + sigma_z * eps[t + 1]` for `t = 0 .. steps - 2` (so a period-1 shock `eps[1] = 1` shifts `z_path[1]` by `sigma_z`, independent of `rho_z`).
+> 3. Compute exact exponential productivity `productivity = np.exp(z_path)` and return `(z_path, productivity)`.
+
+## 2. Realistic offline reference output (modern AI response)
+
+```python
+import numpy as np
+
+
+def ar1_productivity_ai(steps, rho_z=0.90, sigma_z=0.025, innovations=None, seed=2026, z0=0.0):
+    if innovations is None:
+        rng = np.random.default_rng(seed)
+        eps = rng.standard_normal(steps)
+        eps[0] = 0.0
+    else:
+        eps = np.asarray(innovations, dtype=float)
+
+    z_path = np.zeros(steps, dtype=float)
+    z_path[0] = float(z0)
+    for t in range(steps - 1):
+        z_path[t + 1] = rho_z * z_path[t] + sigma_z * eps[t + 1]
+
+    productivity = np.exp(z_path)
+    return z_path, productivity
+```
+
+## 3. What to compare against our class benchmark
+
+When comparing your live AI's function against our `shocks.py` class benchmark, check **two realistic modeling conventions**:
+
+1. **Shock indexing (`eps[0]` vs. `eps[1]` and `z[0]`):** Some AI models apply `eps[0]` directly to `z_path[0]` instead of keeping `z_path[0] = z0`, or write `rho_z * (z_t + sigma_z * eps)` by accident. Our Block 5 harness tests an impulse at `t = 1` (`eps = [0, 1, 0, 0]`) across both $\rho_z = 0.50$ and $\rho_z = 0.90$.
+2. **Exact `np.exp(z)` vs. first-order approximation `1 + z`:** For small `2%` shocks, `1 + z` looks close to `exp(z)`, yet on a severe downturn (`z = -1.20`), `1 + z` produces impossible negative productivity (`A < 0`). Block 5 verifies `A > 0` and exact `ln(A) == z`.

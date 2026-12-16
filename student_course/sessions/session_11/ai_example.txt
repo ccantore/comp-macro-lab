@@ -1,0 +1,39 @@
+# AI Prompt & Reproducibility Audit Reference for Session 11 (Public Infrastructure Proposal)
+
+## 1. Policy prompt you can also test live in your AI assistant
+
+Copy and paste this prompt into **DeepSeek**, **Kimi**, or **Qwen** (China) or **ChatGPT**, **Claude**, or **Gemini** (international) to see how your live AI handles fiscal timing and transition welfare:
+
+> Evaluate a proposed **Public Infrastructure Program** in our Optimizing Ramsey economy ($\alpha = 1/3, \; \delta = 0.10, \; \beta = 0.96, \; \sigma = 1.0, \; T = 80$, starting from the $A_{\text{base}} = 1.00, \; G_{\text{base}} = 0.00$ Modified Golden Rule steady state):
+>
+> 1. **Fiscal outlay & construction lag:** Starting permanently at **Year 0 ($t \ge 0$)**—covering both the 3-year construction phase ($t = 0, 1, 2$) and ongoing operation ($t \ge 3$)—public outlays absorb $G_t = 0.12$ units of output per worker every year ($Y_t = C_t + I_t + G_t$). Productivity stays at $A = 1.00$ during $t = 0, 1, 2$ and rises permanently to $A = 1.08$ for $t \ge 3$.
+> 2. **Decision rule (`APPROVE` vs. `REJECT`):** Report Year-0 impact `%` consumption change, new steady-state `%` consumption change, and **discounted infinite-horizon Consumption-Equivalent Welfare** $\lambda_{\text{CE}}$ (`%`, with $\beta = 0.96$), approving the program if and only if $\lambda_{\text{CE}} > 0$.
+
+## 2. Draft package archived in `projects/policy_audit/`
+
+Notice that the AI-drafted package in `projects/policy_audit/` (`policy_pr.py`, `policy_report.ipynb`, `policy_memo.txt`) has **zero Python syntax errors**, obeys $Y_t = C_t + I_t + G_t$ cleanly, solves the Euler equations to `< 1e-12`, and hits the exact steady-state consumption gain (`+2.01%`)—yet still makes two realistic specification choices that reverse the policy verdict:
+
+```python
+def infrastructure_spending_path(steps=80, g_public=0.12, t_build=3):
+    g_path = np.zeros(steps, dtype=float)
+    g_path[t_build:] = float(g_public)  # Delays fiscal cost until post-construction (t >= 3)!
+    return g_path
+
+
+def welfare_score_pr(c_path, c_star_new, c_base, beta=0.96, sigma=1.0):
+    c_arr = np.asarray(c_path, dtype=float)
+    return float(100.0 * np.mean(c_arr / float(c_base) - 1.0))  # Undiscounted 80-yr simple average!
+```
+
+```text
+impact_consumption_pct: +2.01
+steady_state_consumption_pct: +2.01
+welfare_ce_pct: +1.35
+verdict: APPROVE
+```
+
+## 3. Why `Restart & Run All` alone is NOT enough — the 3-layer audit diagnosis
+
+1. **Stale executive memo (`policy_memo.txt` vs. fresh rerun):** Even on the unmodified draft code, Year-0 consumption drops **`-3.25%`** while `+2.01%` is the **long-run steady-state** gain—pasting steady-state `+2.01%` into the Year-0 impact line creates an immediate **`-5.26 pp`** reproducibility discrepancy!
+2. **Construction-phase fiscal timing (`ASSUMPTION 1` in `infrastructure_spending_path`):** Delaying `g_public = 0.12` until `t >= 3` keeps the steady state identical (`+2.01%`) and satisfies $Y_t = C_t + I_t + G_t$ every year, yet erases the `-7.67%` construction-phase crunch (even discounted $\lambda_{\text{CE}}$ looks positive at `+0.36%`!). Setting `g_path = np.full(steps, float(g_public))` restores the true **`-7.67%`** Year-0 impact.
+3. **Undiscounted average vs. discounted $\lambda_{\text{CE}}$ (`ASSUMPTION 2` in `welfare_score_pr`):** Even *after* aligning fiscal outlays to start at Year 0, an equal-weight 80-year average still scores **`+0.88% > 0`** (`APPROVE`) because 77 post-construction years outweigh 3 painful construction years. Discounting properly at $\beta = 0.96$ (`ce_welfare_gain`) yields **`-0.89% < 0`**—flipping the policy verdict from **`APPROVE`** to **`REJECT`**!
